@@ -1,0 +1,624 @@
+# -*- coding: utf-8 -*-
+"""Site sayfalarını üretir: her İHA ve üretici için ayrı HTML sayfası."""
+import os
+
+OUT = os.path.dirname(os.path.abspath(__file__)) + "/public"
+
+SCHOOL = "Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi"
+
+MAKERS = {
+    "baykar": {"name": "Baykar", "slug": "baykar.html"},
+    "tusas": {"name": "TUSAŞ", "slug": "tusas.html"},
+}
+
+P = [
+    {
+        "slug": "bayraktar-tb2",
+        "name": "Bayraktar TB2",
+        "maker": "baykar",
+        "type": "Taktik SİHA · Orta İrtifa",
+        "desc": "Orta irtifada, uzun havada kalış süresiyle keşif, gözetleme ve taarruz görevleri yapan taktik sınıf SİHA.",
+        "long": [
+            "Bayraktar TB2, orta irtifada uzun süre görev yapabilen taktik sınıf bir silahlı insansız hava aracıdır (SİHA). Gövde yapısı, yer kontrol istasyonu ve haberleşme altyapısı birlikte bir sistem olarak tasarlanmıştır.",
+            "Keşif ve gözetleme görevlerinin yanında, kanat altı istasyonlarına taşıdığı görev yükleriyle taarruz görevleri de yapabilir. Tam otomatik iniş-kalkış, yedekli uçuş kontrol sistemi ve yer istasyonundan görev planlama kabiliyeti öne çıkan özellikleridir.",
+            "Türk havacılık sanayisinin ihracat başarısının simgesi hâline gelen platform, bugün birçok ülkenin envanterinde yer alıyor. Havacılık eğitimi açısından da insansız sistemlerin tasarım, bakım ve görev planlama zincirini anlatan iyi bir örnektir.",
+        ],
+        "specs": [
+            ("Sınıf", "Taktik SİHA"),
+            ("Görev", "Keşif, gözetleme, taarruz"),
+            ("Havada kalış", "Uzun süreli görev profili"),
+            ("Kalkış / iniş", "Pistten, otomatik"),
+            ("Üretici", "Baykar"),
+        ],
+        "images": ["img/tb2.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0",
+    },
+    {
+        "slug": "bayraktar-tb3",
+        "name": "Bayraktar TB3",
+        "maker": "baykar",
+        "type": "Deniz Platformu SİHA",
+        "desc": "Kısa pistli gemilerden kalkış ve iniş yapabilen, katlanabilir kanat yapısına sahip SİHA.",
+        "long": [
+            "Bayraktar TB3, kısa pistli gemilerden görev yapabilmesi için geliştirilen bir deniz platformu SİHA'sıdır. Kanatlarının katlanabilmesi, dar güvertelerde park ve hareket kolaylığı sağlar.",
+            "TCG Anadolu ile birlikte Türkiye, denizden insansız hava gücü kullanabilen ülkeler arasına girdi. Gemiden kalkış-iniş denemeleri, insansız havacılıkta yeni bir görev alanı açtı.",
+            "TB2 ile aynı görev anlayışını deniz ortamına taşıyan platform; keşif, gözetleme ve taarruz görevlerini deniz harekâtıyla bütünleştirir.",
+        ],
+        "specs": [
+            ("Sınıf", "Deniz platformu SİHA"),
+            ("Kalkış / iniş", "Kısa pistli gemiler"),
+            ("Kanat", "Katlanabilir"),
+            ("Görev", "Keşif, gözetleme, taarruz"),
+            ("Üretici", "Baykar"),
+        ],
+        "images": ["img/tb3-alt.jpg", "img/tb3.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC0",
+    },
+    {
+        "slug": "bayraktar-akinci",
+        "name": "Bayraktar Akıncı",
+        "maker": "baykar",
+        "type": "Taarruzî İHA (TİHA)",
+        "desc": "Yüksek faydalı yük kapasitesi ve yapay zekâ destekli görev sistemleriyle öne çıkan TİHA.",
+        "long": [
+            "Akıncı, taarruzî insansız hava aracı (TİHA) sınıfında geliştirilen, yüksek faydalı yük kapasitesine sahip bir platformdur. Çift turboprop motor yapısı ve geniş gövdesi, farklı görev yüklerinin aynı uçuşta taşınmasına imkân verir.",
+            "Yapay zekâ destekli görev sistemleri, çoklu platform koordinasyonu ve gelişmiş haberleşme altyapısıyla ağ merkezli harekât anlayışına uygun tasarlanmıştır. Hava-yer görevlerinin yanında hava-hava görevleri için de geliştirme çalışmaları sürüyor.",
+            "Akıncı, insansız sistemlerin yalnızca gözetleme aracı olmadığını; haberleşme düğümü, taarruz platformu ve görev yönetim merkezi olarak da kullanılabildiğini gösteren bir örnektir.",
+        ],
+        "specs": [
+            ("Sınıf", "TİHA (taarruzî İHA)"),
+            ("Faydalı yük", "Yüksek kapasiteli"),
+            ("Motor", "Çift turboprop"),
+            ("Görev", "Taarruz, keşif, hava-hava"),
+            ("Üretici", "Baykar"),
+        ],
+        "images": ["img/akinci-alt.jpg", "img/akinci.jpg"],
+        "credit": "Görseller: Wikimedia Commons · CC BY 4.0",
+    },
+    {
+        "slug": "bayraktar-kizilelma",
+        "name": "Bayraktar Kızılelma",
+        "maker": "baykar",
+        "type": "Jet Motorlu İnsansız Savaş Uçağı",
+        "desc": "Jet motorlu, düşük görünürlüklü gövdeye sahip insansız savaş uçağı platformu.",
+        "long": [
+            "Kızılelma, jet motorlu insansız savaş uçağı (MİUS) sınıfında geliştirilen bir platformdur. Düşük görünürlüğü önceleyen gövde tasarımı ve jet itkisi, onu pervaneli İHA'lardan ayırır.",
+            "Hava-hava muharebe, hava-yer taarruz ve gemiden konuşlu görevler için tasarlanıyor. İnsansız sistemlerin hız ve manevra açısından yeni bir sınıfa geçişini temsil eder.",
+            "Kızılelma, insansız hava araçlarının gelecekte insanlı uçaklarla birlikte görev yapacağı “dost kanat” yaklaşımının Türkiye'deki öncü örneklerinden biri olarak gösteriliyor.",
+        ],
+        "specs": [
+            ("Sınıf", "İnsansız savaş uçağı"),
+            ("İtki", "Jet motoru"),
+            ("Görev", "Hava-hava, hava-yer"),
+            ("Tasarım", "Düşük görünürlük odaklı"),
+            ("Üretici", "Baykar"),
+        ],
+        "images": ["img/kizilelma.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC BY 4.0",
+    },
+    {
+        "slug": "bayraktar-kalkan",
+        "name": "Bayraktar Kalkan",
+        "maker": "baykar",
+        "type": "Dikey İniş-Kalkışlı İHA (DİHA)",
+        "desc": "Piste ihtiyaç duymadan dikey iniş-kalkış yapabilen, hızlı konuşlandırılabilen DİHA.",
+        "long": [
+            "Kalkan, dikey iniş-kalkış (VTOL) yapabilen bir insansız hava aracıdır. Pist gerektirmemesi, onu dar alanlarda, gemilerde ve ileri birliklerde kullanılabilir kılar.",
+            "Hızlı konuşlandırma ve kısa hazırlık süresi, bu sınıf platformların en önemli avantajıdır. Gözetleme ve keşif görevlerinde birliklere yakın destek sağlar.",
+            "DİHA sınıfı, sabit kanatlı İHA'ların uzun menziliyle çok rotorlu araçların pratikliğini birleştiren bir yaklaşımı temsil eder.",
+        ],
+        "specs": [
+            ("Sınıf", "DİHA (dikey iniş-kalkış)"),
+            ("Kalkış / iniş", "Pist gerektirmez"),
+            ("Kullanım", "Dar alan, gemi, ileri birlik"),
+            ("Görev", "Gözetleme, keşif"),
+            ("Üretici", "Baykar"),
+        ],
+        "images": ["img/kalkan-gen.jpg"],
+        "credit": "Görsel: temsilî çizim (tanıtım amaçlı)",
+        "note": "Temsili görsel",
+    },
+    {
+        "slug": "anka",
+        "name": "ANKA Ailesi",
+        "maker": "tusas",
+        "type": "ANKA-A · ANKA-B · ANKA-S",
+        "desc": "Keşif, gözetleme ve taarruz görevlerini yerine getiren orta irtifa İHA ailesi.",
+        "long": [
+            "ANKA, TUSAŞ tarafından geliştirilen orta irtifa, uzun havada kalışlı insansız hava aracı ailesidir. ANKA-A, ANKA-B ve ANKA-S olarak gelişen süreçte her sürüm görev kabiliyetlerini artırdı.",
+            "ANKA-S ile uydu haberleşmesi (SATCOM) kabiliyeti kazanıldı; bu sayede yer istasyonunun menzil sınırı çok daha ötelere taşındı. Keşif, gözetleme ve taarruz görevleri tek platformda toplandı.",
+            "Geniş kanat açıklığı ve yüksek irtifa performansı, uzun süreli gözetleme görevlerinde avantaj sağlar. Türkiye'nin ilk millî MALE sınıfı İHA'sı olarak havacılık eğitiminde de sıkça örnek gösterilir.",
+        ],
+        "specs": [
+            ("Sınıf", "MALE İHA (orta irtifa)"),
+            ("Sürümler", "ANKA-A, ANKA-B, ANKA-S"),
+            ("Haberleşme", "ANKA-S ile uydu bağlantısı"),
+            ("Görev", "Keşif, gözetleme, taarruz"),
+            ("Üretici", "TUSAŞ"),
+        ],
+        "images": ["img/anka-ucus.jpg", "img/anka-s.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0",
+    },
+    {
+        "slug": "aksungur",
+        "name": "Aksungur",
+        "maker": "tusas",
+        "type": "Çok Rollü İHA",
+        "desc": "Yüksek faydalı yük kapasitesi ve uzun havada kalış süresiyle öne çıkan çok rollü İHA.",
+        "long": [
+            "Aksungur, yüksek faydalı yük kapasitesi ve uzun havada kalış süresi hedeflenerek geliştirilen çok rollü bir insansız hava aracıdır. Çift motor yapısı, ağır görev yüklerinin taşınmasına imkân verir.",
+            "Deniz gözetleme, keşif, taarruz ve haberleşme aktarma gibi farklı görev yükleriyle görev yapabilmesi, onu tek bir role bağlı kalmayan bir platform yapar.",
+            "Aksungur, insansız sistemlerde “tek gövde, çok görev” yaklaşımının iyi bir örneğidir; maliyet ve lojistik açısından da avantaj sağlar.",
+        ],
+        "specs": [
+            ("Sınıf", "Çok rollü İHA"),
+            ("Motor", "Çift motor"),
+            ("Faydalı yük", "Yüksek kapasiteli"),
+            ("Görev", "Deniz gözetleme, keşif, taarruz"),
+            ("Üretici", "TUSAŞ"),
+        ],
+        "images": ["img/aksungur.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0",
+    },
+    {
+        "slug": "anka-3",
+        "name": "ANKA-III",
+        "maker": "tusas",
+        "type": "Jet Motorlu İnsansız Savaş Uçağı",
+        "desc": "Uçan kanat gövde yapısı ve düşük radar görünürlüğüyle tasarlanan jet motorlu insansız savaş uçağı.",
+        "long": [
+            "ANKA-III, uçan kanat (flying wing) gövde yapısına sahip, jet motorlu bir insansız savaş uçağıdır. Kuyruk yüzeyleri bulunmayan bu tasarım, radar görünürlüğünü azaltmayı hedefler.",
+            "Keşif, taarruz ve hava-hava görevlerinde kullanılması planlanıyor. Jet itkisi sayesinde pervaneli İHA'lara göre daha yüksek hız ve irtifada görev yapabilir.",
+            "ANKA-III, Türkiye'nin insansız hava sistemlerinde uçan kanat ve düşük görünürlük teknolojilerine geçişini temsil eden platformlardan biridir.",
+        ],
+        "specs": [
+            ("Sınıf", "İnsansız savaş uçağı"),
+            ("Gövde", "Uçan kanat"),
+            ("İtki", "Jet motoru"),
+            ("Tasarım", "Düşük radar görünürlüğü"),
+            ("Üretici", "TUSAŞ"),
+        ],
+        "images": ["img/anka3-temsili.jpg"],
+        "credit": "Görsel: temsilî çizim (tanıtım amaçlı)",
+        "note": "Temsili görsel",
+    },
+]
+
+NAV = [
+    ("index.html", "Ana Sayfa", "home"),
+    ("iha.html", "İHA'lar", "iha"),
+    ("baykar.html", "Baykar", "baykar"),
+    ("tusas.html", "TUSAŞ", "tusas"),
+    ("okulumuz.html", "Okulumuz", "okul"),
+]
+
+
+def head(title, desc, active):
+    nav = "".join(
+        '<a href="%s"%s>%s</a>' % (href, ' class="is-active" aria-current="page"' if key == active else "", label)
+        for href, label, key in NAV
+    )
+    return f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="Ana sayfa">
+      <img class="brand__logo" src="assets/logo.jpg" alt="Pazar Şehit Murat Naiboğlu Sivil Havacılık MTAL logosu">
+      <span class="brand__text">
+        <strong>Pazar Şehit Murat Naiboğlu</strong>
+        <span>Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç/kapat">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="primaryNav" aria-label="Ana menü">
+      {nav}
+    </nav>
+  </div>
+</header>
+
+<main>
+"""
+
+
+def foot():
+    nav = "".join('<a href="%s">%s</a>' % (h, l) for h, l, _ in NAV)
+    return f"""
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer">
+    <div class="footer__brand">
+      <img src="assets/logo.jpg" alt="Okul logosu" width="56" height="56">
+      <div>
+        <strong>Pazar Şehit Murat Naiboğlu</strong>
+        <span>Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</span>
+      </div>
+    </div>
+
+    <nav class="footer__nav" aria-label="Alt menü">
+      {nav}
+    </nav>
+
+    <details class="credits">
+      <summary>Görsel kaynakları ve lisanslar</summary>
+      <p>
+        Fotoğraflar Wikimedia Commons'tan alınmıştır; CC0, CC BY 4.0 ve CC BY-SA 4.0 lisansları
+        kapsamında eğitim amacıyla kullanılmaktadır. Bayraktar Kalkan ve ANKA-III için gerçek
+        fotoğraf bulunamadığından temsilî görsel kullanılmıştır.
+      </p>
+    </details>
+
+    <p class="footer__note">Eğitim amaçlı öğrenci projesi · Ticari değildir.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def card(p):
+    note = '<span class="uav__note">%s</span>' % p["note"] if p.get("note") else ""
+    chips = "".join("<li>%s</li>" % c for c in p["tags"]) if p.get("tags") else ""
+    return f"""      <a class="uav" href="{p['slug']}.html">
+        <div class="uav__media">
+          <img class="uav__img" src="{p['images'][0]}" alt="{p['name']}" loading="lazy">
+          <span class="uav__tag">{MAKERS[p['maker']]['name']}</span>
+          {note}
+        </div>
+        <div class="uav__body">
+          <h3>{p['name']}</h3>
+          <p class="uav__type">{p['type']}</p>
+          <p class="uav__desc">{p['desc']}</p>
+          {('<ul class="chips">' + chips + '</ul>') if chips else ''}
+          <span class="uav__more">İncele →</span>
+        </div>
+      </a>
+"""
+
+
+TAGS = {
+    "bayraktar-tb2": ["Orta irtifa", "Uzun havada kalış", "Keşif + taarruz"],
+    "bayraktar-tb3": ["Kısa pist", "Gemi konuşlu", "Katlanır kanat"],
+    "bayraktar-akinci": ["Yüksek faydalı yük", "Yapay zekâ", "Ağ merkezli"],
+    "bayraktar-kizilelma": ["Jet motoru", "İnsansız savaş uçağı", "Yeni nesil"],
+    "bayraktar-kalkan": ["Dikey iniş-kalkış", "Hızlı konuşlandırma", "Gözetleme"],
+    "anka": ["Orta irtifa", "Uydu haberleşmesi", "Keşif + taarruz"],
+    "aksungur": ["Çok rollü", "Yüksek faydalı yük", "Çift motor"],
+    "anka-3": ["Uçan kanat", "Düşük radar izi", "Jet motoru"],
+}
+for _p in P:
+    _p["tags"] = TAGS[_p["slug"]]
+
+
+def maker_platforms(key):
+    return [p for p in P if p["maker"] == key]
+
+
+def detail_page(p, idx):
+    prev_p = P[idx - 1] if idx > 0 else None
+    next_p = P[idx + 1] if idx < len(P) - 1 else None
+
+    specs = "".join(
+        '<div class="spec"><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in p["specs"]
+    )
+    long_html = "".join("<p>%s</p>" % t for t in p["long"])
+    note = '<span class="uav__note">%s</span>' % p["note"] if p.get("note") else ""
+
+    gallery = ""
+    if len(p["images"]) > 1:
+        gallery = (
+            '<div class="detail__gallery">'
+            + "".join(
+                '<figure><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>'
+                % (src, p["name"], p["credit"])
+                for src in p["images"][1:]
+            )
+            + "</div>"
+        )
+
+    pager = '<nav class="pager" aria-label="Diğer İHA\'lar"><div class="pager__inner">'
+    if prev_p:
+        pager += '<a class="pager__item" href="%s.html"><span>← Önceki</span><strong>%s</strong></a>' % (prev_p["slug"], prev_p["name"])
+    else:
+        pager += '<a class="pager__item" href="iha.html"><span>←</span><strong>Tüm İHA\'lar</strong></a>'
+    if next_p:
+        pager += '<a class="pager__item pager__item--next" href="%s.html"><span>Sonraki →</span><strong>%s</strong></a>' % (next_p["slug"], next_p["name"])
+    else:
+        pager += '<a class="pager__item pager__item--next" href="iha.html"><span>→</span><strong>Tüm İHA\'lar</strong></a>'
+    pager += "</div></nav>"
+
+    return head(
+        "%s | %s" % (p["name"], SCHOOL),
+        p["desc"],
+        p["maker"],
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <a href="iha.html">İHA'lar</a><span>/</span>
+      <a href="{MAKERS[p['maker']]['slug']}">{MAKERS[p['maker']]['name']}</a><span>/</span>
+      <em>{p['name']}</em>
+    </nav>
+    <span class="pill pill--maker">{MAKERS[p['maker']]['name']}</span>
+    <h1 class="page-title">{p['name']}</h1>
+    <p class="page-sub">{p['type']}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap detail">
+    <div class="detail__media">
+      <img src="{p['images'][0]}" alt="{p['name']}">
+      <div class="detail__badges">
+        {note}
+      </div>
+      <p class="detail__credit">{p['credit']}</p>
+    </div>
+
+    <aside class="detail__aside">
+      <h2 class="detail__h">Teknik künye</h2>
+      <dl class="specs">{specs}</dl>
+      <a class="btn btn--primary" href="iha.html">Tüm İHA'ları Gör</a>
+    </aside>
+  </div>
+
+  <div class="wrap detail__text">
+    <h2 class="detail__h">Görev ve özellikler</h2>
+    {long_html}
+  </div>
+
+  {gallery}
+  <div class="wrap">{pager}</div>
+</section>
+""" + foot()
+
+
+def listing_page():
+    cards = "".join(card(p) for p in P)
+    return head(
+        "İHA'lar | " + SCHOOL,
+        "Türkiye'nin insansız hava araçları: Baykar ve TUSAŞ platformlarının tam listesi.",
+        "iha",
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span><em>İHA'lar</em>
+    </nav>
+    <h1 class="page-title">Türkiye'nin İHA Ailesi</h1>
+    <p class="page-sub">Platforma tıklayarak kendi sayfasında inceleyin.</p>
+    <div class="filters" role="group" aria-label="Üreticiye göre filtrele">
+      <button class="filter is-active" data-filter="all" aria-pressed="true">Tümü</button>
+      <button class="filter" data-filter="baykar" aria-pressed="false">Baykar</button>
+      <button class="filter" data-filter="tusas" aria-pressed="false">TUSAŞ</button>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid" id="uavGrid">
+{cards}    </div>
+  </div>
+</section>
+""" + foot()
+
+
+def maker_page(key, intro):
+    m = MAKERS[key]
+    cards = "".join(card(p) for p in maker_platforms(key))
+    return head(
+        "%s | %s" % (m["name"], SCHOOL),
+        "%s tarafından geliştirilen insansız hava araçları." % m["name"],
+        key,
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <a href="iha.html">İHA'lar</a><span>/</span><em>{m['name']}</em>
+    </nav>
+    <h1 class="page-title">{m['name']}</h1>
+    <p class="page-sub">{len(maker_platforms(key))} platform</p>
+    <p class="page-lead">{intro}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid">
+{cards}    </div>
+  </div>
+</section>
+""" + foot()
+
+
+def okul_page():
+    return head(
+        "Okulumuz | " + SCHOOL,
+        "Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi hakkında.",
+        "okul",
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span><em>Okulumuz</em>
+    </nav>
+    <h1 class="page-title">Okulumuz</h1>
+    <p class="page-sub">Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap about">
+    <div class="about__media">
+      <img src="assets/logo.jpg" alt="Okul logosu" class="about__logo">
+    </div>
+    <div class="about__text">
+      <h2 class="section__title">Havacılığa ilk adım</h2>
+      <p>
+        Okulumuz, sivil havacılık alanında mesleki ve teknik eğitim veren bir Anadolu lisesidir.
+        Öğrencilerini hava aracı bakımı, uçuş teorisi ve havacılık teknolojileri alanlarında
+        geleceğe hazırlar.
+      </p>
+      <p>
+        Bu web sitesi, öğrencilerimizin Türk havacılık sanayisini tanıması ve insansız hava
+        araçları alanındaki gelişmeleri takip etmesi amacıyla <strong>eğitim amacıyla</strong>
+        hazırlanmıştır. Ticari bir amacı yoktur.
+      </p>
+      <ul class="about__list">
+        <li>Sivil havacılık teknik eğitimi</li>
+        <li>Havacılık teknolojileri ve bakım dersleri</li>
+        <li>Millî teknoloji farkındalığı</li>
+      </ul>
+      <p class="about__cta">
+        <a class="btn btn--primary" href="iha.html">İHA Galerisine Git</a>
+      </p>
+    </div>
+  </div>
+</section>
+""" + foot()
+
+
+def home_page():
+    featured = [P[0], P[2], P[7]]
+    cards = "".join(card(p) for p in featured)
+    return head(
+        SCHOOL + " | Türk İHA'ları",
+        "Okulumuz için hazırlanan Türk insansız hava araçları galerisi: Baykar ve TUSAŞ platformları.",
+        "home",
+    ) + f"""
+<section class="hero">
+  <div class="hero__bg" role="img" aria-label="Gece gökyüzünde İHA, FPV drone ve kartal silüetleri"></div>
+  <div class="wrap hero__inner">
+    <p class="hero__kicker"><span class="dot"></span> Sivil Havacılık · İnsansız Hava Araçları</p>
+    <h1 class="hero__title">Türk Havacılığının<br><em>İnsansız Gücü</em></h1>
+    <p class="hero__school">{SCHOOL}</p>
+    <p class="hero__lead">
+      Gökyüzünde millî mühendisliğin imzası. Baykar ve TUSAŞ tarafından geliştirilen
+      insansız hava araçlarını tek bir galeride keşfedin.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="iha.html">İHA Galerisini Gör</a>
+      <a class="btn btn--ghost" href="okulumuz.html">Okulumuz</a>
+    </div>
+    <ul class="hero__meta">
+      <li><strong>8</strong> platform</li>
+      <li><strong>2</strong> üretici kurum</li>
+      <li><strong>100%</strong> millî mühendislik</li>
+    </ul>
+  </div>
+  <div class="hero__fade"></div>
+</section>
+
+<section class="section">
+  <div class="wrap intro">
+    <div>
+      <p class="eyebrow">Havacılık ve Uzay Teknolojileri</p>
+      <h2 class="section__title">Küçük bir atölyeden dünya pazarına</h2>
+    </div>
+    <div class="intro__text">
+      <p>
+        Türkiye, insansız hava araçları alanında son on yılda kendi tasarım, üretim ve yazılım
+        ekosistemini kurdu. Mini gözetleme dronlarından jet motorlu insansız savaş uçaklarına
+        uzanan bu aile; mekanik, elektronik, yazılım ve haberleşme mühendisliğinin ortak ürünüdür.
+      </p>
+      <p>
+        Bu sayfa, havacılık eğitimi alan öğrenciler için hazırlandı: her platformun görevini,
+        sınıfını ve öne çıkan özelliklerini fotoğraflarıyla birlikte bir araya getirir.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Öne çıkanlar</p>
+        <h2 class="section__title">Galeriden üç platform</h2>
+      </div>
+      <a class="link-more" href="iha.html">Tüm İHA'lar →</a>
+    </div>
+    <div class="grid">
+{cards}    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Üretici Kurumlar</p>
+        <h2 class="section__title">İki isim, tek hedef</h2>
+      </div>
+    </div>
+    <div class="makers">
+      <a class="maker" href="baykar.html">
+        <span class="maker__badge">B</span>
+        <h3>Baykar</h3>
+        <p>Bayraktar TB2, TB3, Akıncı, Kızılelma ve Kalkan gibi platformları geliştiren Türk savunma firması.</p>
+        <span class="maker__link">Platformları gör →</span>
+      </a>
+      <a class="maker" href="tusas.html">
+        <span class="maker__badge">T</span>
+        <h3>TUSAŞ</h3>
+        <p>ANKA ailesi, Aksungur ve ANKA-III platformlarıyla insansız hava sistemleri alanında üretim yapan kurum.</p>
+        <span class="maker__link">Platformları gör →</span>
+      </a>
+    </div>
+  </div>
+</section>
+""" + foot()
+
+
+BAYKAR_INTRO = (
+    "Baykar, Türkiye'nin insansız hava aracı ekosisteminin en tanınan üreticilerinden biri. "
+    "Taktik SİHA'lardan jet motorlu insansız savaş uçaklarına uzanan geniş bir ürün ailesi geliştiriyor."
+)
+TUSAS_INTRO = (
+    "TUSAŞ (Türk Havacılık ve Uzay Sanayii), ANKA ailesinden ANKA-III'e uzanan insansız hava "
+    "sistemleriyle Türkiye'nin havacılık sanayisinin temel kurumlarından biri."
+)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    files = {
+        "index.html": home_page(),
+        "iha.html": listing_page(),
+        "baykar.html": maker_page("baykar", BAYKAR_INTRO),
+        "tusas.html": maker_page("tusas", TUSAS_INTRO),
+        "okulumuz.html": okul_page(),
+    }
+    for i, p in enumerate(P):
+        files[p["slug"] + ".html"] = detail_page(p, i)
+
+    for name, html in files.items():
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+            f.write(html)
+        print("yazıldı:", name)
+
+
+if __name__ == "__main__":
+    main()
