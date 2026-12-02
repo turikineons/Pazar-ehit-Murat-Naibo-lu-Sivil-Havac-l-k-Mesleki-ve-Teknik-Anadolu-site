@@ -278,7 +278,7 @@ def foot():
 def card(p):
     note = '<span class="uav__note">%s</span>' % p["note"] if p.get("note") else ""
     chips = "".join("<li>%s</li>" % c for c in p["tags"]) if p.get("tags") else ""
-    return f"""      <a class="uav" href="{p['slug']}.html">
+    return f"""      <a class="uav" href="{p['slug']}.html" data-maker="{p['maker']}">
         <div class="uav__media">
           <img class="uav__img" src="{p['images'][0]}" alt="{p['name']}" loading="lazy">
           <span class="uav__tag">{MAKERS[p['maker']]['name']}</span>
@@ -393,19 +393,20 @@ def detail_page(p, idx):
 """ + foot()
 
 
-def listing_page():
+def insansiz_page():
     cards = "".join(card(p) for p in P)
     return head(
-        "İHA'lar | " + SCHOOL,
+        "İnsansız Hava Araçları | " + SCHOOL,
         "Türkiye'nin insansız hava araçları: Baykar ve TUSAŞ platformlarının tam listesi.",
         "iha",
     ) + f"""
 <section class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Sayfa yolu">
-      <a href="index.html">Ana Sayfa</a><span>/</span><em>İHA'lar</em>
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <a href="iha.html">Havacılık ve Uzay</a><span>/</span><em>İnsansız Hava Araçları</em>
     </nav>
-    <h1 class="page-title">Türkiye'nin İHA Ailesi</h1>
+    <h1 class="page-title">İnsansız Hava Araçları</h1>
     <p class="page-sub">Platforma tıklayarak kendi sayfasında inceleyin.</p>
     <div class="filters" role="group" aria-label="Üreticiye göre filtrele">
       <button class="filter is-active" data-filter="all" aria-pressed="true">Tümü</button>
@@ -602,11 +603,212 @@ TUSAS_INTRO = (
 )
 
 
+MANNED = [
+    {
+        "name": "HÜRJET",
+        "type": "Jet Eğitim ve Hafif Taarruz Uçağı",
+        "desc": "TUSAŞ tarafından geliştirilen, tek jet motorlu ileri eğitim ve hafif taarruz uçağı.",
+        "img": "img/insanli-hurjet.jpg",
+        "maker": "TUSAŞ",
+        "credit": "Foto: Wikimedia Commons",
+    },
+    {
+        "name": "HÜRKUŞ",
+        "type": "Turboprop Eğitim Uçağı",
+        "desc": "İki kişilik, tek turboprop motorlu; temel ve ileri uçuş eğitimi ile hafif taarruz için tasarlanan uçak.",
+        "img": "img/insanli-hurkus.jpg",
+        "maker": "TUSAŞ",
+        "credit": "Foto: Wikimedia Commons",
+    },
+    {
+        "name": "KAAN",
+        "type": "5. Nesil Millî Muharip Uçak",
+        "desc": "Düşük görünürlük odaklı, çift motorlu 5. nesil muharip uçak; Türkiye'nin en büyük havacılık projelerinden biri.",
+        "img": "img/insanli-kaan.jpg",
+        "maker": "TUSAŞ",
+        "credit": "Foto: Wikimedia Commons · maket",
+        "note": "Maket",
+    },
+    {
+        "name": "GÖKBEY",
+        "type": "Genel Maksat Helikopteri",
+        "desc": "TUSAŞ'ın geliştirdiği, yerli motorlu hafif sınıf genel maksat helikopteri.",
+        "img": "img/insanli-gokbey.jpg",
+        "maker": "TUSAŞ",
+        "credit": "Foto: Wikimedia Commons",
+    },
+]
+
+SPACE = [
+    {
+        "name": "TÜRKSAT 6A",
+        "type": "Haberleşme Uydusu",
+        "desc": "Türkiye'nin ilk yerli ve millî haberleşme uydusu; 2024'te yörüngeye gönderildi.",
+        "img": "img/uzay-turksat6a.jpg",
+        "maker": "TÜBİTAK UZAY",
+        "credit": "Foto: Wikimedia Commons · maket",
+        "note": "Maket",
+    },
+    {
+        "name": "İMECE",
+        "type": "Yüksek Çözünürlüklü Yer Gözlem Uydusu",
+        "desc": "Türkiye'nin ilk yerli ve millî yüksek çözünürlüklü görüntüleme uydusu (2023).",
+        "img": "img/uzay-imece-temsili.jpg",
+        "maker": "TÜBİTAK UZAY",
+        "credit": "Görsel: temsilî çizim",
+        "note": "Temsili görsel",
+    },
+    {
+        "name": "GÖKTÜRK-2",
+        "type": "Yer Gözlem Uydusu",
+        "desc": "Türkiye'nin yüksek çözünürlüklü yer gözlem uydusu; görüntüleme ve keşif görevleri yapar.",
+        "img": "img/uzay-gokturk.jpg",
+        "maker": "TÜBİTAK UZAY",
+        "credit": "Foto: Wikimedia Commons · maket",
+        "note": "Maket",
+    },
+]
+
+CATS = [
+    {
+        "href": "insansiz.html",
+        "kicker": "01 · Hava",
+        "title": "İnsansız Hava Araçları",
+        "desc": "Baykar ve TUSAŞ'ın SİHA, TİHA ve insansız savaş uçakları.",
+        "img": "img/akinci.jpg",
+        "count": len(P),
+        "mod": "cyan",
+    },
+    {
+        "href": "insanli.html",
+        "kicker": "02 · Hava",
+        "title": "İnsanlı Hava Araçları",
+        "desc": "HÜRJET, HÜRKUŞ, KAAN ve GÖKBEY gibi millî uçak ve helikopterler.",
+        "img": "img/insanli-hurjet.jpg",
+        "count": len(MANNED),
+        "mod": "gold",
+    },
+    {
+        "href": "uzay.html",
+        "kicker": "03 · Uzay",
+        "title": "Türkiye'nin Uzay Araçları",
+        "desc": "TÜRKSAT 6A, İMECE ve GÖKTÜRK-2 gibi yerli uydu ve uzay sistemleri.",
+        "img": "img/uzay-turksat6a.jpg",
+        "count": len(SPACE),
+        "mod": "violet",
+    },
+]
+
+
+def gal_card(item):
+    note = '<span class="uav__note">%s</span>' % item["note"] if item.get("note") else ""
+    return f"""      <article class="uav">
+        <div class="uav__media">
+          <img class="uav__img" src="{item['img']}" alt="{item['name']}" loading="lazy">
+          <span class="uav__tag">{item['maker']}</span>
+          {note}
+        </div>
+        <div class="uav__body">
+          <h3>{item['name']}</h3>
+          <p class="uav__type">{item['type']}</p>
+          <p class="uav__desc">{item['desc']}</p>
+          <p class="uav__credit">{item['credit']}</p>
+        </div>
+      </article>
+"""
+
+
+def hub_page():
+    cards = "".join(
+        f"""      <a class="cat cat--{c['mod']}" href="{c['href']}">
+        <div class="cat__media">
+          <img src="{c['img']}" alt="{c['title']}" loading="lazy">
+          <span class="cat__num">{c['count']:02d}</span>
+        </div>
+        <div class="cat__body">
+          <span class="cat__kicker">{c['kicker']}</span>
+          <h2>{c['title']}</h2>
+          <span class="cat__count">{c['count']} platform</span>
+          <p>{c['desc']}</p>
+          <span class="cat__more">Keşfet →</span>
+        </div>
+      </a>
+"""
+        for c in CATS
+    )
+    return head(
+        "Havacılık ve Uzay | " + SCHOOL,
+        "Türkiye'nin insansız ve insanlı hava araçları ile uzay araçları; üç kategoride keşfedin.",
+        "iha",
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span><em>Havacılık ve Uzay</em>
+    </nav>
+    <h1 class="page-title">Türkiye'nin Araçları</h1>
+    <p class="page-sub">İnsansız · İnsanlı · Uzay</p>
+    <p class="page-lead">Bir kategori seçin; millî mühendislikle geliştirilen araçları fotoğraflarıyla inceleyin.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="cats">
+{cards}    </div>
+  </div>
+</section>
+""" + foot()
+
+
+def gallery_page(items, title, sub, lead, desc):
+    cards = "".join(gal_card(m) for m in items)
+    return head(
+        "%s | %s" % (title, SCHOOL),
+        desc,
+        "iha",
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <a href="iha.html">Havacılık ve Uzay</a><span>/</span><em>{title}</em>
+    </nav>
+    <h1 class="page-title">{title}</h1>
+    <p class="page-sub">{sub}</p>
+    <p class="page-lead">{lead}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid">
+{cards}    </div>
+  </div>
+</section>
+""" + foot()
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     files = {
         "index.html": home_page(),
-        "iha.html": listing_page(),
+        "iha.html": hub_page(),
+        "insansiz.html": insansiz_page(),
+        "insanli.html": gallery_page(
+            MANNED,
+            "İnsanlı Hava Araçları",
+            "Eğitim · Muharip · Helikopter",
+            "TUSAŞ tarafından geliştirilen insanlı uçak ve helikopterler.",
+            "Türkiye'nin insanlı hava araçları: HÜRJET, HÜRKUŞ, KAAN ve GÖKBEY.",
+        ),
+        "uzay.html": gallery_page(
+            SPACE,
+            "Türkiye'nin Uzay Araçları",
+            "Uydu · Gözlem · Haberleşme",
+            "TÜBİTAK UZAY tarafından geliştirilen yerli uydu ve uzay sistemleri.",
+            "Türkiye'nin uzay araçları: TÜRKSAT 6A, İMECE ve GÖKTÜRK-2.",
+        ),
         "baykar.html": maker_page("baykar", BAYKAR_INTRO),
         "tusas.html": maker_page("tusas", TUSAS_INTRO),
         "okulumuz.html": okul_page(),

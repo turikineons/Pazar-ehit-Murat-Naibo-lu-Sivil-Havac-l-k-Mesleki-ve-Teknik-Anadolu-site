@@ -64,7 +64,7 @@
   });
 
   /* ---- Kaydırınca belirme animasyonu ---- */
-  var revealItems = document.querySelectorAll('.uav');
+  var revealItems = document.querySelectorAll('.uav, .cat');
 
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
