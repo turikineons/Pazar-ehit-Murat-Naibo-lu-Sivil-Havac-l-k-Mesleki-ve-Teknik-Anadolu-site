@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Site sayfalarını üretir: her İHA ve üretici için ayrı HTML sayfası."""
+import json
 import os
 
+import glossary_data as GD
 import space_data as SD
 
 OUT = os.path.dirname(os.path.abspath(__file__)) + "/public"
@@ -191,6 +193,7 @@ NAV = [
     ("iha.html", "Araçlar", "iha"),
     ("baykar.html", "Baykar", "baykar"),
     ("tusas.html", "TUSAŞ", "tusas"),
+    ("sozluk.html", "Sözlük", "sozluk"),
     ("okulumuz.html", "Hakkımızda", "okul"),
 ]
 
@@ -225,6 +228,12 @@ def head(title, desc, active):
       </span>
     </a>
 
+    <button class="search-btn" id="searchOpen" type="button" aria-label="Sitede ara (Ctrl + K)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <span>Ara</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç/kapat">
       <span></span><span></span><span></span>
     </button>
@@ -234,6 +243,20 @@ def head(title, desc, active):
     </nav>
   </div>
 </header>
+
+<div class="search" id="searchPanel" hidden>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Sitede ara">
+    <div class="search__bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Araç, uydu ya da terim ara…" aria-label="Sitede ara" aria-describedby="searchHint">
+      <button class="search__close" id="searchClose" type="button" aria-label="Aramayı kapat">Esc</button>
+    </div>
+    <p class="search__hint" id="searchHint">Yazmaya başlayın — örnek: “TB2”, “kübik uydu”, “taşıma kuvveti”.</p>
+    <ul class="search__list" id="searchResults"></ul>
+    <p class="search__empty" id="searchEmpty" hidden>Sonuç bulunamadı. Başka bir kelime deneyin.</p>
+  </div>
+</div>
 
 <main>
 """
@@ -608,6 +631,17 @@ def home_page():
     featured = [P[0], P[2], P[7]]
     cards = "".join(card(p) for p in featured)
     features = "".join(cat_card(c) for c in CATS)
+    term_map = {t[0]: t for t in GD.TERMS}
+    picks = ["Taşıma kuvveti (lift)", "Telemetri", "Kübik uydu (CubeSat)",
+             "SAR (yapay açıklıklı radar)"]
+    term_cards = "".join(
+        '<a class="termmini" href="sozluk.html">\n'
+        '        <span class="termmini__cat">%s</span>\n'
+        '        <strong>%s</strong>\n'
+        '        <span class="termmini__def">%s</span>\n'
+        '      </a>\n' % (term_map[t][1], t, term_map[t][2])
+        for t in picks
+    )
     return head(
         SCHOOL + " | Türkiye'nin Hava ve Uzay Araçları",
         "Türkiye'nin insansız hava araçları, insanlı uçakları ve uzay araçları: fotoğraflar ve açıklamalarla.",
@@ -692,6 +726,24 @@ def home_page():
     </div>
     <div class="grid">
 {cards}    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Havacılık Sözlüğü</p>
+        <h2 class="section__title">Terimleri öğrenin</h2>
+      </div>
+      <a class="link-more" href="sozluk.html">Tüm terimler →</a>
+    </div>
+    <div class="termgrid">
+{term_cards}    </div>
+    <p class="search-tip">
+      İpucu: klavyeden <kbd>Ctrl</kbd> + <kbd>K</kbd> (Mac'te <kbd>⌘</kbd> + <kbd>K</kbd>) ile
+      tüm araç, uydu ve terimlerde arama yapabilirsiniz.
+    </p>
   </div>
 </section>
 
@@ -1225,6 +1277,106 @@ def space_detail_page(item):
 """ + foot()
 
 
+def sozluk_page():
+    letters = sorted({t[0][0].upper() for t in GD.TERMS})
+    letter_btns = (
+        '<button class="letter is-active" type="button" data-letter="all" aria-pressed="true">Tümü</button>'
+        + "".join(
+            '<button class="letter" type="button" data-letter="%s" aria-pressed="false">%s</button>'
+            % (l, l) for l in letters
+        )
+    )
+    cards = "".join(
+        '    <article class="term" id="terim-%d" data-letter="%s">\n'
+        '      <p class="term__cat">%s</p>\n'
+        '      <h3>%s</h3>\n'
+        '      <p class="term__def">%s</p>\n'
+        '    </article>\n' % (i, term[0].upper(), cat, term, definition)
+        for i, (term, cat, definition) in enumerate(GD.TERMS)
+    )
+    return head(
+        "Havacılık Sözlüğü | " + SCHOOL,
+        "Havacılık, insansız hava araçları, uzay ve haberleşme terimlerinin sade tanımları.",
+        "sozluk",
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <em>Havacılık Sözlüğü</em>
+    </nav>
+    <h1 class="page-title">Havacılık Sözlüğü</h1>
+    <p class="page-sub">{len(GD.TERMS)} terim · {len(GD.CATS)} kategori</p>
+    <p class="page-lead">
+      Aerodinamikten uydu haberleşmesine, derslerde ve atölyelerde karşılaşacağınız temel kavramlar.
+      Terimleri arayabilir veya ilk harfe göre filtreleyebilirsiniz.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="gloss__bar">
+      <input class="gloss__input" id="glossSearch" type="search" autocomplete="off"
+             placeholder="Terim veya tanım ara…" aria-label="Sözlükte ara">
+      <div class="letterbar" role="group" aria-label="Harfe göre filtrele">
+        {letter_btns}
+      </div>
+    </div>
+    <p class="gloss__count" id="glossCount">{len(GD.TERMS)} terim gösteriliyor</p>
+    <div class="terms" id="termList">
+{cards}    </div>
+    <p class="gloss__empty" id="glossEmpty" hidden>Bu filtreye uyan terim bulunamadı.</p>
+  </div>
+</section>
+""" + foot()
+
+
+def search_index():
+    items = []
+
+    def add(title, cat, url, text):
+        items.append({"title": title, "cat": cat, "url": url, "text": text})
+
+    add("Ana Sayfa", "Sayfa", "index.html",
+        "Türkiye'nin hava ve uzay araçları, kategoriler, okul tanıtımı")
+    add("Araçlar", "Sayfa", "iha.html",
+        "İnsansız hava araçları, insanlı hava araçları ve uzay araçları kategorileri")
+    add("İnsansız Hava Araçları", "Sayfa", "insansiz.html",
+        "Baykar ve TUSAŞ platformlarının tam listesi, üreticiye göre filtreleme")
+    add("İnsanlı Hava Araçları", "Sayfa", "insanli.html",
+        "HÜRJET HÜRKUŞ KAAN GÖKBEY eğitim uçağı muharip uçak helikopter")
+    add("Uzay Araçları", "Sayfa", "uzay.html",
+        "Gözlem uyduları, haberleşme uyduları, küçük ve kübik uydular, yolda olan projeler, galeri")
+    add("Baykar", "Üretici", "baykar.html",
+        "Bayraktar TB2 TB3 Akıncı Kızılelma Kalkan insansız hava araçları")
+    add("TUSAŞ", "Üretici", "tusas.html",
+        "ANKA Aksungur ANKA-3 HÜRJET HÜRKUŞ KAAN GÖKBEY")
+    add("Hakkımızda", "Sayfa", "okulumuz.html",
+        "Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi okul "
+        "tanıtımı, atölyeler, fotoğraflar")
+    add("Havacılık Sözlüğü", "Sayfa", "sozluk.html",
+        "Havacılık, İHA, uzay ve haberleşme terimlerinin tanımları")
+
+    for p in P:
+        text = " ".join([p["type"], p["desc"], MAKERS[p["maker"]]["name"]]
+                        + TAGS.get(p["slug"], []))
+        add(p["name"], "İnsansız Hava Aracı", p["slug"] + ".html", text)
+
+    for m in MANNED:
+        add(m["name"], "İnsanlı Hava Aracı", "insanli.html",
+            " ".join([m["type"], m["desc"], m.get("maker", "")]))
+
+    for s in SD.SPACE_ITEMS:
+        add(s["name"], "Uzay Aracı", s["slug"] + ".html",
+            " ".join([s.get("type", ""), s.get("maker", ""), s.get("year", ""), s.get("desc", "")]))
+
+    for term, cat, definition in GD.TERMS:
+        add(term, "Sözlük", "sozluk.html", cat + ". " + definition)
+
+    return items
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     files = {
@@ -1241,6 +1393,7 @@ def main():
         "uzay.html": space_page(),
         "baykar.html": maker_page("baykar", BAYKAR_INTRO),
         "tusas.html": maker_page("tusas", TUSAS_INTRO),
+        "sozluk.html": sozluk_page(),
         "okulumuz.html": okul_page(),
     }
     for i, p in enumerate(P):
@@ -1253,6 +1406,12 @@ def main():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(html)
         print("yazıldı:", name)
+
+    index_path = os.path.join(OUT, "assets", "arama.json")
+    os.makedirs(os.path.dirname(index_path), exist_ok=True)
+    with open(index_path, "w", encoding="utf-8") as f:
+        json.dump(search_index(), f, ensure_ascii=False, separators=(",", ":"))
+    print("yazıldı: assets/arama.json")
 
 
 if __name__ == "__main__":

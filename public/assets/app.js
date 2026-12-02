@@ -170,6 +170,191 @@
     });
   });
 
+  /* ---- Türkçe karakterleri sadeleştirerek arama ---- */
+  function fold(text) {
+    return (text || '')
+      .toLowerCase()
+      .replace(/ı/g, 'i')
+      .replace(/ş/g, 's')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c')
+      .replace(/[^a-z0-9 ]/g, ' ');
+  }
+
+  /* ---- Site içi arama ---- */
+  var searchPanel = document.getElementById('searchPanel');
+
+  if (searchPanel) {
+    var searchBtn = document.getElementById('searchOpen');
+    var searchClose = document.getElementById('searchClose');
+    var searchInput = document.getElementById('searchInput');
+    var searchList = document.getElementById('searchResults');
+    var searchEmpty = document.getElementById('searchEmpty');
+    var searchHint = document.getElementById('searchHint');
+    var searchIndex = null;
+    var results = [];
+    var sel = -1;
+
+    fetch('assets/arama.json')
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (data) {
+        searchIndex = data.map(function (d) {
+          return {
+            title: d.title, cat: d.cat, url: d.url, text: d.text,
+            hedef: fold(d.title + ' ' + d.cat + ' ' + d.text),
+            baslik: fold(d.title)
+          };
+        });
+      })
+      .catch(function () { searchIndex = []; });
+
+    function renderSearch() {
+      var words = fold(searchInput.value).trim().split(/\s+/).filter(Boolean);
+      results = [];
+
+      if (searchIndex && words.length) {
+        results = searchIndex.map(function (item) {
+          var score = 0;
+          for (var wi = 0; wi < words.length; wi++) {
+            var w = words[wi];
+            if (item.hedef.indexOf(w) === -1) { score = -1; break; }
+            if (item.baslik.indexOf(w) === 0) score += 6;
+            else if (item.baslik.indexOf(w) > -1) score += 3;
+            else score += 1;
+          }
+          return { item: item, score: score };
+        }).filter(function (r) { return r.score > 0; })
+          .sort(function (a, b) { return b.score - a.score; })
+          .slice(0, 12)
+          .map(function (r) { return r.item; });
+      }
+
+      while (searchList.firstChild) searchList.removeChild(searchList.firstChild);
+      results.forEach(function (item) {
+        var li = document.createElement('li');
+        li.className = 'search__item';
+        var a = document.createElement('a');
+        a.href = item.url;
+        var cat = document.createElement('span');
+        cat.className = 'search__cat';
+        cat.textContent = item.cat;
+        var title = document.createElement('span');
+        title.className = 'search__title';
+        title.textContent = item.title;
+        var text = document.createElement('span');
+        text.className = 'search__text';
+        text.textContent = item.text;
+        a.appendChild(cat); a.appendChild(title); a.appendChild(text);
+        li.appendChild(a);
+        searchList.appendChild(li);
+      });
+
+      sel = -1;
+      searchHint.hidden = words.length > 0;
+      if (words.length && searchIndex === null) {
+        searchHint.hidden = false;
+        searchHint.textContent = 'Arama dizini yükleniyor…';
+      } else if (words.length) {
+        searchHint.textContent = '';
+      }
+      searchEmpty.hidden = !(words.length && searchIndex !== null && results.length === 0);
+    }
+
+    function openSearch() {
+      searchPanel.hidden = false;
+      document.body.classList.add('is-locked');
+      searchInput.value = '';
+      searchHint.textContent = 'Yazmaya başlayın — örnek: “TB2”, “kübik uydu”, “taşıma kuvveti”.';
+      renderSearch();
+      setTimeout(function () { searchInput.focus(); }, 30);
+    }
+
+    function closeSearch() {
+      searchPanel.hidden = true;
+      document.body.classList.remove('is-locked');
+      if (searchBtn) searchBtn.focus();
+    }
+
+    function moveSel(step) {
+      if (!results.length) return;
+      sel = (sel + step + results.length) % results.length;
+      var items = searchList.children;
+      for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-sel', i === sel);
+      if (items[sel]) items[sel].scrollIntoView({ block: 'nearest' });
+    }
+
+    if (searchBtn) searchBtn.addEventListener('click', openSearch);
+    if (searchClose) searchClose.addEventListener('click', closeSearch);
+    searchInput.addEventListener('input', renderSearch);
+
+    searchPanel.addEventListener('click', function (e) {
+      if (e.target === searchPanel) closeSearch();
+    });
+
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
+      else if (e.key === 'Enter') {
+        var target = results[sel] || results[0];
+        if (target) window.location.href = target.url;
+      } else if (e.key === 'Escape') { closeSearch(); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (searchPanel.hidden) openSearch(); else closeSearch();
+      } else if (e.key === '/' && !typing && searchPanel.hidden) {
+        e.preventDefault(); openSearch();
+      }
+    });
+  }
+
+  /* ---- Havacılık sözlüğü filtresi ---- */
+  var termList = document.getElementById('termList');
+
+  if (termList) {
+    var termItems = termList.querySelectorAll('.term');
+    var glossInput = document.getElementById('glossSearch');
+    var glossCount = document.getElementById('glossCount');
+    var glossEmpty = document.getElementById('glossEmpty');
+    var letterBtns = document.querySelectorAll('.letter');
+    var activeLetter = 'all';
+
+    function filterTerms() {
+      var q = fold(glossInput ? glossInput.value : '').trim();
+      var shown = 0;
+
+      termItems.forEach(function (el) {
+        var letterOk = activeLetter === 'all' || el.dataset.letter === activeLetter;
+        var textOk = !q || fold(el.textContent).indexOf(q) > -1;
+        var ok = letterOk && textOk;
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+
+      if (glossCount) glossCount.textContent = shown + ' terim gösteriliyor';
+      if (glossEmpty) glossEmpty.hidden = shown !== 0;
+    }
+
+    if (glossInput) glossInput.addEventListener('input', filterTerms);
+
+    letterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeLetter = btn.dataset.letter;
+        letterBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        filterTerms();
+      });
+    });
+  }
+
   /* ---- Kaydırınca belirme animasyonu ---- */
   var revealItems = document.querySelectorAll('.uav, .cat');
 

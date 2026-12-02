@@ -494,3 +494,54 @@ body.is-locked {
   .lightbox__nav--prev { left: 18px; }
   .lightbox__nav--next { right: 18px; }
 }
+
+/* ===== Havacılık sözlüğü ===== */
+.gloss__bar{display:flex; flex-direction:column; gap:14px; margin-bottom:14px}
+.gloss__input{
+  height:48px; padding:0 16px; border-radius:12px;
+  border:1px solid var(--line); background:rgba(255,255,255,.03);
+  color:var(--txt); font:inherit; font-size:.95rem; outline:none;
+  transition:border-color .2s;
+}
+.gloss__input:focus{border-color:rgba(62,224,200,.55)}
+.letterbar{display:flex; flex-wrap:wrap; gap:6px}
+.letter{
+  width:36px; height:36px; border-radius:9px;
+  border:1px solid var(--line); background:transparent; color:var(--muted);
+  font:inherit; font-size:.82rem; cursor:pointer;
+  transition:color .2s, border-color .2s, background .2s;
+}
+.letter:hover{color:var(--txt); border-color:rgba(62,224,200,.45)}
+.letter.is-active{background:var(--accent); border-color:var(--accent); color:#062024; font-weight:700}
+.gloss__count{margin:0 0 18px; font-size:.82rem; color:var(--muted)}
+.terms{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.term{
+  padding:18px; border-radius:14px; border:1px solid var(--line);
+  background:linear-gradient(170deg,var(--panel-2),var(--panel));
+}
+.term[hidden]{display:none}
+.term h3{margin:2px 0 8px; font-size:1.02rem}
+.term__cat{margin:0; font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.term__def{margin:0; font-size:.87rem; line-height:1.6; color:var(--muted)}
+.gloss__empty{padding:24px 0; color:var(--muted); font-size:.9rem}
+
+/* ===== Ana sayfa sözlük kartları ===== */
+.termgrid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.termmini{
+  display:flex; flex-direction:column; gap:6px;
+  padding:20px; border-radius:14px; border:1px solid var(--line);
+  background:rgba(255,255,255,.03); color:inherit; text-decoration:none;
+  transition:transform .2s, border-color .2s;
+}
+.termmini:hover{transform:translateY(-3px); border-color:rgba(62,224,200,.45)}
+.termmini__cat{font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)}
+.termmini strong{font-size:1rem}
+.termmini__def{
+  font-size:.82rem; line-height:1.55; color:var(--muted);
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.search-tip{margin:20px 0 0; font-size:.82rem; color:var(--muted)}
+.search-tip kbd{
+  font:inherit; font-size:.74rem; padding:2px 6px; border-radius:5px;
+  border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06);
+}
