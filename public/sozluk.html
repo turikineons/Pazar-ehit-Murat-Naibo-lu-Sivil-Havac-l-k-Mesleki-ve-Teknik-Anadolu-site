@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havacılık Sözlüğü | Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</title>
+<meta name="description" content="Havacılık, insansız hava araçları, uzay ve haberleşme terimlerinin sade tanımları.">
+<meta property="og:title" content="Havacılık Sözlüğü | Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi">
+<meta property="og:description" content="Havacılık, insansız hava araçları, uzay ve haberleşme terimlerinin sade tanımları.">
+<link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="Ana sayfa">
+      <img class="brand__logo" src="assets/logo.jpg" alt="Pazar Şehit Murat Naiboğlu Sivil Havacılık MTAL logosu">
+      <span class="brand__text">
+        <strong>Pazar Şehit Murat Naiboğlu</strong>
+        <span>Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</span>
+      </span>
+    </a>
+
+    <button class="search-btn" id="searchOpen" type="button" aria-label="Sitede ara (Ctrl + K)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <span>Ara</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç/kapat">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="primaryNav" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a><a href="iha.html">Araçlar</a><a href="baykar.html">Baykar</a><a href="tusas.html">TUSAŞ</a><a href="sozluk.html" class="is-active" aria-current="page">Sözlük</a><a href="okulumuz.html">Hakkımızda</a>
+    </nav>
+  </div>
+</header>
+
+<div class="search" id="searchPanel" hidden>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Sitede ara">
+    <div class="search__bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Araç, uydu ya da terim ara…" aria-label="Sitede ara" aria-describedby="searchHint">
+      <button class="search__close" id="searchClose" type="button" aria-label="Aramayı kapat">Esc</button>
+    </div>
+    <p class="search__hint" id="searchHint">Yazmaya başlayın — örnek: “TB2”, “kübik uydu”, “taşıma kuvveti”.</p>
+    <ul class="search__list" id="searchResults"></ul>
+    <p class="search__empty" id="searchEmpty" hidden>Sonuç bulunamadı. Başka bir kelime deneyin.</p>
+  </div>
+</div>
+
+<main>
+
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <em>Havacılık Sözlüğü</em>
+    </nav>
+    <h1 class="page-title">Havacılık Sözlüğü</h1>
+    <p class="page-sub">59 terim · 5 kategori</p>
+    <p class="page-lead">
+      Aerodinamikten uydu haberleşmesine, derslerde ve atölyelerde karşılaşacağınız temel kavramlar.
+      Terimleri arayabilir veya ilk harfe göre filtreleyebilirsiniz.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="gloss__bar">
+      <input class="gloss__input" id="glossSearch" type="search" autocomplete="off"
+             placeholder="Terim veya tanım ara…" aria-label="Sözlükte ara">
+      <div class="letterbar" role="group" aria-label="Harfe göre filtrele">
+        <button class="letter is-active" type="button" data-letter="all" aria-pressed="true">Tümü</button><button class="letter" type="button" data-letter="A" aria-pressed="false">A</button><button class="letter" type="button" data-letter="B" aria-pressed="false">B</button><button class="letter" type="button" data-letter="D" aria-pressed="false">D</button><button class="letter" type="button" data-letter="E" aria-pressed="false">E</button><button class="letter" type="button" data-letter="F" aria-pressed="false">F</button><button class="letter" type="button" data-letter="G" aria-pressed="false">G</button><button class="letter" type="button" data-letter="H" aria-pressed="false">H</button><button class="letter" type="button" data-letter="K" aria-pressed="false">K</button><button class="letter" type="button" data-letter="L" aria-pressed="false">L</button><button class="letter" type="button" data-letter="M" aria-pressed="false">M</button><button class="letter" type="button" data-letter="O" aria-pressed="false">O</button><button class="letter" type="button" data-letter="P" aria-pressed="false">P</button><button class="letter" type="button" data-letter="R" aria-pressed="false">R</button><button class="letter" type="button" data-letter="S" aria-pressed="false">S</button><button class="letter" type="button" data-letter="T" aria-pressed="false">T</button><button class="letter" type="button" data-letter="U" aria-pressed="false">U</button><button class="letter" type="button" data-letter="V" aria-pressed="false">V</button><button class="letter" type="button" data-letter="Y" aria-pressed="false">Y</button><button class="letter" type="button" data-letter="İ" aria-pressed="false">İ</button>
+      </div>
+    </div>
+    <p class="gloss__count" id="glossCount">59 terim gösteriliyor</p>
+    <div class="terms" id="termList">
+    <article class="term" id="terim-0" data-letter="A">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Aerodinamik</h3>
+      <p class="term__def">Havanın hareketli cisimlerle etkileşimini inceleyen bilim dalı. Taşıma ve sürüklenme kuvvetlerinin nasıl oluştuğunu açıklar.</p>
+    </article>
+    <article class="term" id="terim-1" data-letter="A">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Airfoil (kanat profili)</h3>
+      <p class="term__def">Kanadın kesit biçimi. Üst yüzeydeki hava akışını hızlandırarak basınç farkı ve taşıma kuvveti oluşturur.</p>
+    </article>
+    <article class="term" id="terim-2" data-letter="A">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Açıklık (kanat açıklığı)</h3>
+      <p class="term__def">Kanat uçları arasındaki mesafe. Genellikle açıklık arttıkça taşıma artar, sürüklenme de bir miktar yükselir.</p>
+    </article>
+    <article class="term" id="terim-3" data-letter="D">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Dihedral</h3>
+      <p class="term__def">Kanatların gövdeye göre yukarı doğru açı yapması. Yatay dengeyi (stabiliteyi) artırır.</p>
+    </article>
+    <article class="term" id="terim-4" data-letter="F">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Flap</h3>
+      <p class="term__def">Kanadın arka kenarından aşağı açılan hareketli yüzey. Kalkış ve inişte taşımayı artırır, daha düşük hızda uçuşa izin verir.</p>
+    </article>
+    <article class="term" id="terim-5" data-letter="G">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Gövde (füzelaj)</h3>
+      <p class="term__def">Yükü, mürettebatı, yakıtı ve sistemleri taşıyan ana yapı.</p>
+    </article>
+    <article class="term" id="terim-6" data-letter="H">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Hücum açısı</h3>
+      <p class="term__def">Kanat kirişi ile hava akışı arasındaki açı. Belirli bir değerin üzerine çıkınca taşıma ani olarak düşer (stall).</p>
+    </article>
+    <article class="term" id="terim-7" data-letter="K">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Kanat yüklemesi</h3>
+      <p class="term__def">Aracın ağırlığının kanat alanına oranı. Düşük değer daha yumuşak uçuş, yüksek değer daha çevik ama daha hızlı iniş demektir.</p>
+    </article>
+    <article class="term" id="terim-8" data-letter="S">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Sürüklenme (drag)</h3>
+      <p class="term__def">Hava akışına karşı oluşan direnç kuvveti. Hızın karesiyle birlikte hızla artar.</p>
+    </article>
+    <article class="term" id="terim-9" data-letter="T">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Taşıma kuvveti (lift)</h3>
+      <p class="term__def">Kanadın hava akışı sayesinde oluşturduğu, aracı yukarı kaldıran kuvvet.</p>
+    </article>
+    <article class="term" id="terim-10" data-letter="T">
+      <p class="term__cat">Aerodinamik ve Yapı</p>
+      <h3>Titanyum ve kompozit</h3>
+      <p class="term__def">Havacılıkta sık kullanılan malzemeler. Kompozit (karbon elyaf) hafiflik, titanyum ise yüksek sıcaklık ve yorulma dayanımı sağlar.</p>
+    </article>
+    <article class="term" id="terim-11" data-letter="A">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Aileron</h3>
+      <p class="term__def">Kanadın dış kısmındaki hareketli yüzey. Bir kanatta yukarı, diğerinde aşağı hareket ederek yatış (roll) kontrolünü sağlar.</p>
+    </article>
+    <article class="term" id="terim-12" data-letter="A">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>APU (yardımcı güç ünitesi)</h3>
+      <p class="term__def">Motor çalışmadan elektrik ve basınçlı hava sağlayan küçük yardımcı motor.</p>
+    </article>
+    <article class="term" id="terim-13" data-letter="A">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>ATC (hava trafik kontrol)</h3>
+      <p class="term__def">Uçuşları düzenleyen, birbirinden ayıran ve yönlendiren yer birimi.</p>
+    </article>
+    <article class="term" id="terim-14" data-letter="A">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Aviyonik</h3>
+      <p class="term__def">Uçaktaki elektronik seyir, haberleşme, gösterge ve kontrol sistemlerinin bütünü.</p>
+    </article>
+    <article class="term" id="terim-15" data-letter="E">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Elevatör (irtifa dümeni)</h3>
+      <p class="term__def">Kuyrukta bulunan hareketli yüzey. Burnun yukarı-aşağı hareketini (pitch) kontrol eder.</p>
+    </article>
+    <article class="term" id="terim-16" data-letter="F">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Flaperon</h3>
+      <p class="term__def">Flap ile aileron görevini birlikte yapan kanat yüzeyi; hafif uçaklarda sık görülür.</p>
+    </article>
+    <article class="term" id="terim-17" data-letter="İ">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>İtki (thrust)</h3>
+      <p class="term__def">Aracı ileri iten kuvvet. Pervane, jet motoru veya roket tarafından üretilir.</p>
+    </article>
+    <article class="term" id="terim-18" data-letter="İ">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>İrtifa</h3>
+      <p class="term__def">Aracın referans yüzeye (genellikle deniz seviyesi) göre yüksekliği.</p>
+    </article>
+    <article class="term" id="terim-19" data-letter="K">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Kokpit</h3>
+      <p class="term__def">Pilotların uçuşu yönettiği, gösterge ve kumandaların bulunduğu bölüm.</p>
+    </article>
+    <article class="term" id="terim-20" data-letter="M">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>MTOW (azami kalkış ağırlığı)</h3>
+      <p class="term__def">Hava aracının güvenli biçimde kalkabileceği en yüksek ağırlık.</p>
+    </article>
+    <article class="term" id="terim-21" data-letter="O">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Otopilot</h3>
+      <p class="term__def">Aracın belirlenen rota, irtifa ve hızda kendiliğinden uçmasını sağlayan sistem.</p>
+    </article>
+    <article class="term" id="terim-22" data-letter="P">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Pervane</h3>
+      <p class="term__def">Dönen kanatçıkları hava kütlesini geriye iterek itki üreten sistem.</p>
+    </article>
+    <article class="term" id="terim-23" data-letter="P">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Pist (runway)</h3>
+      <p class="term__def">Uçakların kalkış ve iniş yaptığı, işaretlenmiş düzenlenmiş şerit.</p>
+    </article>
+    <article class="term" id="terim-24" data-letter="R">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Rudder (istikamet dümeni)</h3>
+      <p class="term__def">Dikey kuyruktaki hareketli yüzey. Aracın sağa-sola yönelmesini (yaw) sağlar.</p>
+    </article>
+    <article class="term" id="terim-25" data-letter="S">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Seyir irtifası</h3>
+      <p class="term__def">Aracın görev boyunca en verimli uçtuğu yükseklik.</p>
+    </article>
+    <article class="term" id="terim-26" data-letter="S">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Stall (tutunma kaybı)</h3>
+      <p class="term__def">Hücum açısı aşırı arttığında hava akışının kanattan ayrılması ve taşımanın ani düşmesi.</p>
+    </article>
+    <article class="term" id="terim-27" data-letter="T">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Tavan (servis tavanı)</h3>
+      <p class="term__def">Hava aracının güvenle ulaşabildiği en yüksek irtifa.</p>
+    </article>
+    <article class="term" id="terim-28" data-letter="T">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Turbofan</h3>
+      <p class="term__def">Jet motoru türü. Büyük fan ile havayı hızlandırıp itki üretir; yolcu uçaklarında yaygındır.</p>
+    </article>
+    <article class="term" id="terim-29" data-letter="V">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>VFR / IFR</h3>
+      <p class="term__def">Görerek uçuş (VFR) ve aletlerle uçuş (IFR) kuralları. IFR'de pilot konumu aletlerden izler.</p>
+    </article>
+    <article class="term" id="terim-30" data-letter="Y">
+      <p class="term__cat">Uçuş ve Kontrol</p>
+      <h3>Yaklaşma (approach)</h3>
+      <p class="term__def">İniş öncesi piste hizalanma ve alçalma aşaması.</p>
+    </article>
+    <article class="term" id="terim-31" data-letter="F">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>FPV (birinci şahıs görüş)</h3>
+      <p class="term__def">Kameradan alınan görüntünün gecikmesiz olarak pilota/operatöre iletilmesi; yarış ve ince manevra uçuşlarında kullanılır.</p>
+    </article>
+    <article class="term" id="terim-32" data-letter="F">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>Faydalı yük (payload)</h3>
+      <p class="term__def">Aracın görev için taşıdığı kamera, sensör, haberleşme terminali gibi yük.</p>
+    </article>
+    <article class="term" id="terim-33" data-letter="H">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>Havada kalış süresi</h3>
+      <p class="term__def">Aracın yakıt veya batarya sınırı içinde havada kalabildiği süre.</p>
+    </article>
+    <article class="term" id="terim-34" data-letter="İ">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>İHA (UAV)</h3>
+      <p class="term__def">İnsansız hava aracı. Yerden kontrol edilen ya da otonom uçan hava platformu.</p>
+    </article>
+    <article class="term" id="terim-35" data-letter="M">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>Menzil</h3>
+      <p class="term__def">Aracın tek yakıt dolumu veya tek şarjla kat edebildiği en uzun mesafe.</p>
+    </article>
+    <article class="term" id="terim-36" data-letter="O">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>Otonom uçuş</h3>
+      <p class="term__def">Aracın önceden tanımlı rota ve görevleri operatör müdahalesi olmadan izlemesi.</p>
+    </article>
+    <article class="term" id="terim-37" data-letter="S">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>SİHA</h3>
+      <p class="term__def">Silahlı insansız hava aracı; keşif ve taarruz görevlerini birlikte yapabilen platform.</p>
+    </article>
+    <article class="term" id="terim-38" data-letter="T">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>Telemetri</h3>
+      <p class="term__def">Aracın konum, hız, motor ve batarya durumu gibi verilerinin yer istasyonuna iletilmesi.</p>
+    </article>
+    <article class="term" id="terim-39" data-letter="V">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>VTOL</h3>
+      <p class="term__def">Dikey kalkış ve iniş yapabilen hava aracı. Pist gerektirmez.</p>
+    </article>
+    <article class="term" id="terim-40" data-letter="Y">
+      <p class="term__cat">İHA Sistemleri</p>
+      <h3>Yer istasyonu (GCS)</h3>
+      <p class="term__def">İHA'yı kontrol eden, telemetri ve görüntü alan yer sistemleri bütünü.</p>
+    </article>
+    <article class="term" id="terim-41" data-letter="A">
+      <p class="term__cat">Uzay</p>
+      <h3>Alçak Dünya yörüngesi (LEO)</h3>
+      <p class="term__def">Yerden yaklaşık 160-2.000 km yükseklikteki yörünge. Gözlem ve küçük uydular burada çalışır.</p>
+    </article>
+    <article class="term" id="terim-42" data-letter="F">
+      <p class="term__cat">Uzay</p>
+      <h3>Fırlatma penceresi</h3>
+      <p class="term__def">Bir aracın hedef yörüngeye ulaşabilmesi için fırlatmanın yapılabileceği zaman aralığı.</p>
+    </article>
+    <article class="term" id="terim-43" data-letter="G">
+      <p class="term__cat">Uzay</p>
+      <h3>GEO (yer eşlemeli yörünge)</h3>
+      <p class="term__def">Yaklaşık 35.786 km yükseklikte, Dünya'nın dönüş hızıyla eşleşen yörünge. Uydu yerden sabit görünür; haberleşme uyduları için idealdir.</p>
+    </article>
+    <article class="term" id="terim-44" data-letter="K">
+      <p class="term__cat">Uzay</p>
+      <h3>Kademe (roket)</h3>
+      <p class="term__def">Roketin yakıtını tüketince ayrılan bölümlerinden her biri. Kademeler ağırlığı azaltır.</p>
+    </article>
+    <article class="term" id="terim-45" data-letter="K">
+      <p class="term__cat">Uzay</p>
+      <h3>Kübik uydu (CubeSat)</h3>
+      <p class="term__def">10x10x10 cm'lik '1U' birimine dayanan küçük uydu standardı. Üniversite ve lise takımları için düşük maliyetli uzay deneyimi sağlar.</p>
+    </article>
+    <article class="term" id="terim-46" data-letter="U">
+      <p class="term__cat">Uzay</p>
+      <h3>Uydu</h3>
+      <p class="term__def">Bir gök cismi çevresinde yörüngede hareket eden doğal veya insan yapımı cisim.</p>
+    </article>
+    <article class="term" id="terim-47" data-letter="Y">
+      <p class="term__cat">Uzay</p>
+      <h3>Yer gözlem uydusu</h3>
+      <p class="term__def">Dünya yüzeyini optik veya radar sensörlerle görüntüleyen uydu; tarım, haritacılık ve afet yönetiminde kullanılır.</p>
+    </article>
+    <article class="term" id="terim-48" data-letter="Y">
+      <p class="term__cat">Uzay</p>
+      <h3>Yörünge</h3>
+      <p class="term__def">Bir cismin başka bir cismin çekim etkisi altında izlediği yol.</p>
+    </article>
+    <article class="term" id="terim-49" data-letter="B">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>Bant genişliği</h3>
+      <p class="term__def">Bir haberleşme kanalının saniyede taşıyabildiği veri miktarı.</p>
+    </article>
+    <article class="term" id="terim-50" data-letter="E">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>Elektro-optik (EO) kamera</h3>
+      <p class="term__def">Görünür ışıkla görüntü alan kamera sistemi. Gündüz ve açık havada yüksek çözünürlük verir.</p>
+    </article>
+    <article class="term" id="terim-51" data-letter="F">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>Frekans</h3>
+      <p class="term__def">Saniyedeki titreşim sayısı (hertz). Haberleşme kanalının yerini ve menzilini belirler.</p>
+    </article>
+    <article class="term" id="terim-52" data-letter="G">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>GNSS (küresel uydu seyir sistemi)</h3>
+      <p class="term__def">Uydulardan gelen sinyallerle konum ve zaman belirleyen sistemlerin genel adı (GPS, Galileo, GLONASS).</p>
+    </article>
+    <article class="term" id="terim-53" data-letter="K">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>Kızılötesi (IR)</h3>
+      <p class="term__def">Gözle görülmeyen, ısı yayan elektromanyetik bant. Gece görüş ve sıcaklık algılamada kullanılır.</p>
+    </article>
+    <article class="term" id="terim-54" data-letter="L">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>LOS / BLOS</h3>
+      <p class="term__def">Görüş hattı içinde (LOS) ve görüş hattı ötesinde (BLOS) haberleşme. BLOS için uydu veya röle gerekir.</p>
+    </article>
+    <article class="term" id="terim-55" data-letter="R">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>Radar kesit alanı (RKA)</h3>
+      <p class="term__def">Bir cismin radara ne kadar güçlü yansıdığının ölçüsü. Küçük RKA düşük görünürlük demektir.</p>
+    </article>
+    <article class="term" id="terim-56" data-letter="S">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>SAR (yapay açıklıklı radar)</h3>
+      <p class="term__def">Bulutlu ve karanlık koşullarda da görüntü alabilen radar tekniği.</p>
+    </article>
+    <article class="term" id="terim-57" data-letter="U">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>Uplink / downlink</h3>
+      <p class="term__def">Yerden uyduya doğru veri aktarımı (uplink) ve uydudan yere doğru aktarım (downlink).</p>
+    </article>
+    <article class="term" id="terim-58" data-letter="V">
+      <p class="term__cat">Haberleşme ve Sensör</p>
+      <h3>Veri bağı (data link)</h3>
+      <p class="term__def">Araç ile yer istasyonu arasındaki komut ve veri hattı.</p>
+    </article>
+    </div>
+    <p class="gloss__empty" id="glossEmpty" hidden>Bu filtreye uyan terim bulunamadı.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer">
+    <div class="footer__brand">
+      <img src="assets/logo.jpg" alt="Okul logosu" width="56" height="56">
+      <div>
+        <strong>Pazar Şehit Murat Naiboğlu</strong>
+        <span>Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</span>
+      </div>
+    </div>
+
+    <nav class="footer__nav" aria-label="Alt menü">
+      <a href="index.html">Ana Sayfa</a><a href="iha.html">Araçlar</a><a href="baykar.html">Baykar</a><a href="tusas.html">TUSAŞ</a><a href="sozluk.html">Sözlük</a><a href="okulumuz.html">Hakkımızda</a>
+    </nav>
+
+    <details class="credits">
+      <summary>Görsel kaynakları ve lisanslar</summary>
+      <p>
+        Fotoğraflar Wikimedia Commons'tan alınmıştır; CC0, CC BY 4.0 ve CC BY-SA 4.0 lisansları
+        kapsamında eğitim amacıyla kullanılmaktadır. Bayraktar Kalkan ve ANKA-III için gerçek
+        fotoğraf bulunamadığından temsilî görsel kullanılmıştır.
+      </p>
+    </details>
+
+    <p class="footer__note">Eğitim amaçlı öğrenci projesi · Ticari değildir.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

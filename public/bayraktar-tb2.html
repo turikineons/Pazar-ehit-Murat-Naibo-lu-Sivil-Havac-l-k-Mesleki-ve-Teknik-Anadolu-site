@@ -23,15 +23,35 @@
       </span>
     </a>
 
+    <button class="search-btn" id="searchOpen" type="button" aria-label="Sitede ara (Ctrl + K)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <span>Ara</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç/kapat">
       <span></span><span></span><span></span>
     </button>
 
     <nav class="nav" id="primaryNav" aria-label="Ana menü">
-      <a href="index.html">Ana Sayfa</a><a href="iha.html">Araçlar</a><a href="baykar.html" class="is-active" aria-current="page">Baykar</a><a href="tusas.html">TUSAŞ</a><a href="okulumuz.html">Hakkımızda</a>
+      <a href="index.html">Ana Sayfa</a><a href="iha.html">Araçlar</a><a href="baykar.html" class="is-active" aria-current="page">Baykar</a><a href="tusas.html">TUSAŞ</a><a href="sozluk.html">Sözlük</a><a href="okulumuz.html">Hakkımızda</a>
     </nav>
   </div>
 </header>
+
+<div class="search" id="searchPanel" hidden>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Sitede ara">
+    <div class="search__bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Araç, uydu ya da terim ara…" aria-label="Sitede ara" aria-describedby="searchHint">
+      <button class="search__close" id="searchClose" type="button" aria-label="Aramayı kapat">Esc</button>
+    </div>
+    <p class="search__hint" id="searchHint">Yazmaya başlayın — örnek: “TB2”, “kübik uydu”, “taşıma kuvveti”.</p>
+    <ul class="search__list" id="searchResults"></ul>
+    <p class="search__empty" id="searchEmpty" hidden>Sonuç bulunamadı. Başka bir kelime deneyin.</p>
+  </div>
+</div>
 
 <main>
 
@@ -88,7 +108,7 @@
     </div>
 
     <nav class="footer__nav" aria-label="Alt menü">
-      <a href="index.html">Ana Sayfa</a><a href="iha.html">Araçlar</a><a href="baykar.html">Baykar</a><a href="tusas.html">TUSAŞ</a><a href="okulumuz.html">Hakkımızda</a>
+      <a href="index.html">Ana Sayfa</a><a href="iha.html">Araçlar</a><a href="baykar.html">Baykar</a><a href="tusas.html">TUSAŞ</a><a href="sozluk.html">Sözlük</a><a href="okulumuz.html">Hakkımızda</a>
     </nav>
 
     <details class="credits">
