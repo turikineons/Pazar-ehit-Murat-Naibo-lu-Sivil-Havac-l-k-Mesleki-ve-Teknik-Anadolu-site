@@ -309,6 +309,8 @@
         if (searchPanel.hidden) openSearch(); else closeSearch();
       } else if (e.key === '/' && !typing && searchPanel.hidden) {
         e.preventDefault(); openSearch();
+      } else if (e.key === 'Escape' && !searchPanel.hidden) {
+        closeSearch();
       }
     });
   }
