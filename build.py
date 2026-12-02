@@ -1079,7 +1079,7 @@ def space_gallery():
 
 def space_cat_cards():
     return "".join(
-        f"""      <a class="catcard" href="#{g['key']}">
+        f"""      <a class="catcard" href="uzay-{g['key']}.html">
         <div class="catcard__media">
           <img src="{g['img']}" alt="{g['title']}" loading="lazy">
         </div>
@@ -1094,30 +1094,37 @@ def space_cat_cards():
     )
 
 
-def space_page():
-    jump = space_cat_cards()
-
-    sections = ""
-    for g in SD.SPACE_GROUPS:
-        items = space_items(g["key"])
-        cards = "".join(space_card(i) for i in items)
-        sections += f"""
-<section class="section section--tight" id="{g['key']}">
+def space_group_page(g):
+    items = space_items(g["key"])
+    cards = "".join(space_card(i) for i in items)
+    return head(
+        "%s | %s" % (g["title"], SCHOOL),
+        "%s: %s" % (g["title"], g["lead"]),
+        "iha",
+    ) + f"""
+<section class="page-head">
   <div class="wrap">
-    <div class="section__head space-head">
-      <div>
-        <p class="eyebrow">{g['sub']}</p>
-        <h2 class="section__title">{g['title']}</h2>
-      </div>
-      <span class="space-head__count">{len(items)} araç</span>
-    </div>
-    <p class="page-lead space-lead">{g['lead']}</p>
-    <div class="grid">
-{cards}    </div>
+    <a class="back" href="uzay.html">← Geri</a>
+    <h1 class="page-title">{g['title']}</h1>
+    <p class="page-sub">{g['sub']} · {len(items)} araç</p>
+    <p class="page-lead">{g['lead']}</p>
   </div>
 </section>
-"""
 
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid">
+{cards}    </div>
+    <p class="space-note">
+      <a href="uzay.html">← Uzay araçları sayfasına dön</a>
+    </p>
+  </div>
+</section>
+""" + foot()
+
+
+def space_page():
+    jump = space_cat_cards()
     gallery = space_gallery()
 
     return head(
@@ -1145,11 +1152,11 @@ def space_page():
     <div class="catcards">
 {jump}    </div>
     <p class="space-note">
-      Ayrıca aşağıda <a href="#yolda">Yolda Olan Projeler</a> başlığı da yer alıyor.
+      Ayrıca <a href="uzay-yolda.html">Yolda Olan Projeler</a> sayfasına da göz atabilirsiniz.
     </p>
   </div>
 </section>
-{sections}
+
 <section class="section section--alt">
   <div class="wrap">
     <div class="section__head">
@@ -1210,11 +1217,11 @@ def space_detail_page(item):
     if prev_p:
         pager += '<a class="pager__item" href="%s.html"><span>← Önceki</span><strong>%s</strong></a>' % (prev_p["slug"], prev_p["name"])
     else:
-        pager += '<a class="pager__item" href="uzay.html#%s"><span>←</span><strong>%s</strong></a>' % (grp["key"], grp["title"])
+        pager += '<a class="pager__item" href="uzay-%s.html"><span>←</span><strong>%s</strong></a>' % (grp["key"], grp["title"])
     if next_p:
         pager += '<a class="pager__item pager__item--next" href="%s.html"><span>Sonraki →</span><strong>%s</strong></a>' % (next_p["slug"], next_p["name"])
     else:
-        pager += '<a class="pager__item pager__item--next" href="uzay.html#%s"><span>→</span><strong>%s</strong></a>' % (grp["key"], grp["title"])
+        pager += '<a class="pager__item pager__item--next" href="uzay-%s.html"><span>→</span><strong>%s</strong></a>' % (grp["key"], grp["title"])
     pager += "</div></nav>"
 
     related = "".join(
@@ -1234,7 +1241,7 @@ def space_detail_page(item):
       <a href="index.html">Ana Sayfa</a><span>/</span>
       <a href="iha.html">Araçlar</a><span>/</span>
       <a href="uzay.html">Uzay Araçları</a><span>/</span>
-      <a href="uzay.html#{grp['key']}">{grp['title']}</a><span>/</span>
+      <a href="uzay-{grp['key']}.html">{grp['title']}</a><span>/</span>
       <em>{item['name']}</em>
     </nav>
     <span class="pill pill--maker">{grp['title']}</span>
@@ -1256,7 +1263,7 @@ def space_detail_page(item):
     <aside class="detail__aside">
       <h2 class="detail__h">Teknik künye</h2>
       <dl class="specs">{specs}</dl>
-      <a class="btn btn--primary" href="uzay.html#{grp['key']}">Tüm {grp['title']}</a>
+      <a class="btn btn--primary" href="uzay-{grp['key']}.html">Tüm {grp['title']}</a>
     </aside>
   </div>
 
@@ -1367,6 +1374,10 @@ def search_index():
         add(m["name"], "İnsanlı Hava Aracı", "insanli.html",
             " ".join([m["type"], m["desc"], m.get("maker", "")]))
 
+    for g in SD.SPACE_GROUPS:
+        add(g["title"], "Uzay Kategorisi", "uzay-%s.html" % g["key"],
+            g["sub"] + ". " + g["lead"])
+
     for s in SD.SPACE_ITEMS:
         add(s["name"], "Uzay Aracı", s["slug"] + ".html",
             " ".join([s.get("type", ""), s.get("maker", ""), s.get("year", ""), s.get("desc", "")]))
@@ -1401,6 +1412,9 @@ def main():
 
     for item in SD.SPACE_ITEMS:
         files[item["slug"] + ".html"] = space_detail_page(item)
+
+    for g in SD.SPACE_GROUPS:
+        files["uzay-%s.html" % g["key"]] = space_group_page(g)
 
     for name, html in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
