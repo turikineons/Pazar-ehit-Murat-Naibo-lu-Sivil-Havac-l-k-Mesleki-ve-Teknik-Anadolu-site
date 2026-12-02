@@ -186,7 +186,7 @@ P = [
 
 NAV = [
     ("index.html", "Ana Sayfa", "home"),
-    ("iha.html", "İHA'lar", "iha"),
+    ("iha.html", "Araçlar", "iha"),
     ("baykar.html", "Baykar", "baykar"),
     ("tusas.html", "TUSAŞ", "tusas"),
     ("okulumuz.html", "Hakkımızda", "okul"),
@@ -437,7 +437,7 @@ def maker_page(key, intro):
   <div class="wrap">
     <nav class="crumbs" aria-label="Sayfa yolu">
       <a href="index.html">Ana Sayfa</a><span>/</span>
-      <a href="iha.html">İHA'lar</a><span>/</span><em>{m['name']}</em>
+      <a href="iha.html">Araçlar</a><span>/</span><em>{m['name']}</em>
     </nav>
     <h1 class="page-title">{m['name']}</h1>
     <p class="page-sub">{len(maker_platforms(key))} platform</p>
@@ -592,32 +592,61 @@ def okul_page():
 def home_page():
     featured = [P[0], P[2], P[7]]
     cards = "".join(card(p) for p in featured)
+    features = "".join(
+        f"""    <article class="feature{' feature--rev' if i % 2 else ''}">
+      <div class="feature__media">
+        <img src="{c['img']}" alt="{c['title']}" loading="lazy">
+        <span class="feature__num">{c['num']} · {c['count']:02d} platform</span>
+      </div>
+      <div class="feature__body">
+        <p class="eyebrow">{c['kicker']}</p>
+        <h3>{c['title']}</h3>
+        <p>{c['long']}</p>
+        <ul class="feature__list">{''.join('<li>%s</li>' % e for e in c['examples'])}</ul>
+        <a class="feature__link" href="{c['href']}">Fotoğraflarla incele →</a>
+      </div>
+    </article>
+"""
+        for i, c in enumerate(CATS)
+    )
     return head(
-        SCHOOL + " | Türk İHA'ları",
-        "Okulumuz için hazırlanan Türk insansız hava araçları galerisi: Baykar ve TUSAŞ platformları.",
+        SCHOOL + " | Türkiye'nin Hava ve Uzay Araçları",
+        "Türkiye'nin insansız hava araçları, insanlı uçakları ve uzay araçları: fotoğraflar ve açıklamalarla.",
         "home",
     ) + f"""
 <section class="hero">
   <div class="hero__bg" role="img" aria-label="Gece gökyüzünde İHA, FPV drone ve kartal silüetleri"></div>
   <div class="wrap hero__inner">
-    <p class="hero__kicker"><span class="dot"></span> Sivil Havacılık · İnsansız Hava Araçları</p>
-    <h1 class="hero__title">Türk Havacılığının<br><em>İnsansız Gücü</em></h1>
+    <p class="hero__kicker"><span class="dot"></span> Sivil Havacılık · Hava ve Uzay Araçları</p>
+    <h1 class="hero__title">Türkiye'nin Hava ve<br><em>Uzay Araçları</em></h1>
     <p class="hero__school">{SCHOOL}</p>
     <p class="hero__lead">
-      Gökyüzünde millî mühendisliğin imzası. Baykar ve TUSAŞ tarafından geliştirilen
-      insansız hava araçlarını tek bir galeride keşfedin.
+      İnsansız hava araçlarından insanlı uçaklara, uydulardan uzay sistemlerine: millî
+      mühendislikle geliştirilen 15 aracı fotoğrafları ve açıklamalarıyla keşfedin.
     </p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="iha.html">İHA Galerisini Gör</a>
+      <a class="btn btn--primary" href="#araclar">Araçları Keşfet</a>
       <a class="btn btn--ghost" href="okulumuz.html">Okulumuz</a>
     </div>
     <ul class="hero__meta">
-      <li><strong>8</strong> platform</li>
-      <li><strong>2</strong> üretici kurum</li>
+      <li><strong>15</strong> platform</li>
+      <li><strong>3</strong> kategori</li>
       <li><strong>100%</strong> millî mühendislik</li>
     </ul>
   </div>
   <div class="hero__fade"></div>
+</section>
+
+<section class="section" id="araclar">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Türkiye'nin Araçları</p>
+        <h2 class="section__title">İnsansız, insanlı ve uzay</h2>
+      </div>
+      <a class="link-more" href="iha.html">Tüm kategoriler →</a>
+    </div>
+{features}  </div>
 </section>
 
 <section class="section">
@@ -628,13 +657,13 @@ def home_page():
     </div>
     <div class="intro__text">
       <p>
-        Türkiye, insansız hava araçları alanında son on yılda kendi tasarım, üretim ve yazılım
-        ekosistemini kurdu. Mini gözetleme dronlarından jet motorlu insansız savaş uçaklarına
-        uzanan bu aile; mekanik, elektronik, yazılım ve haberleşme mühendisliğinin ortak ürünüdür.
+        Türkiye, son yirmi yılda hava ve uzay alanında kendi tasarım, üretim ve yazılım ekosistemini
+        kurdu. İnsansız hava araçları, insanlı uçak ve helikopterler, haberleşme ve görüntüleme
+        uyduları; mekanik, elektronik, yazılım ve haberleşme mühendisliğinin ortak ürünüdür.
       </p>
       <p>
-        Bu sayfa, havacılık eğitimi alan öğrenciler için hazırlandı: her platformun görevini,
-        sınıfını ve öne çıkan özelliklerini fotoğraflarıyla birlikte bir araya getirir.
+        Bu sayfa, havacılık eğitimi alan öğrenciler için hazırlandı: üç ana başlık altında her aracın
+        görevini, sınıfını ve öne çıkan özelliklerini fotoğraflarıyla birlikte bir araya getirir.
       </p>
     </div>
   </div>
@@ -645,9 +674,9 @@ def home_page():
     <div class="section__head">
       <div>
         <p class="eyebrow">Öne çıkanlar</p>
-        <h2 class="section__title">Galeriden üç platform</h2>
+        <h2 class="section__title">Galeriden üç araç</h2>
       </div>
-      <a class="link-more" href="iha.html">Tüm İHA'lar →</a>
+      <a class="link-more" href="iha.html">Tüm araçlar →</a>
     </div>
     <div class="grid">
 {cards}    </div>
@@ -695,7 +724,11 @@ MANNED = [
     {
         "name": "HÜRJET",
         "type": "Jet Eğitim ve Hafif Taarruz Uçağı",
-        "desc": "TUSAŞ tarafından geliştirilen, tek jet motorlu ileri eğitim ve hafif taarruz uçağı.",
+        "desc": (
+            "TUSAŞ'ın geliştirdiği tek motorlu jet eğitim uçağı. F-16 gibi jet uçaklara geçecek "
+            "pilotların ileri eğitiminde kullanılmak üzere tasarlandı; hafif taarruz görevlerini de "
+            "yapabiliyor. İlk uçuşunu 2023'te yaptı ve Türkiye'nin ilk millî jet eğitim uçağı oldu."
+        ),
         "img": "img/insanli-hurjet.jpg",
         "maker": "TUSAŞ",
         "credit": "Foto: Wikimedia Commons",
@@ -703,7 +736,11 @@ MANNED = [
     {
         "name": "HÜRKUŞ",
         "type": "Turboprop Eğitim Uçağı",
-        "desc": "İki kişilik, tek turboprop motorlu; temel ve ileri uçuş eğitimi ile hafif taarruz için tasarlanan uçak.",
+        "desc": (
+            "İki kişilik, tek turboprop motorlu temel eğitim uçağı. Düşük işletme maliyetiyle temel ve "
+            "ileri uçuş eğitimi veriyor; HÜRKUŞ-C sürümü hafif taarruz için silahlandırılabiliyor. "
+            "İlk uçuşunu 2013'te yaptı ve yurt dışına da satılan millî eğitim uçaklarından biri."
+        ),
         "img": "img/insanli-hurkus.jpg",
         "maker": "TUSAŞ",
         "credit": "Foto: Wikimedia Commons",
@@ -711,7 +748,11 @@ MANNED = [
     {
         "name": "KAAN",
         "type": "5. Nesil Millî Muharip Uçak",
-        "desc": "Düşük görünürlük odaklı, çift motorlu 5. nesil muharip uçak; Türkiye'nin en büyük havacılık projelerinden biri.",
+        "desc": (
+            "TUSAŞ'ın geliştirdiği çift motorlu, 5. nesil millî muharip uçak. Düşük radar görünürlüğü, "
+            "yerli AESA radarı ve sensör füzyonuyla hava-hava ve hava-yer görevlerini hedefliyor. "
+            "İlk uçuşunu 21 Şubat 2024'te yaptı; Türkiye'nin en büyük havacılık projelerinden biri."
+        ),
         "img": "img/insanli-kaan.jpg",
         "maker": "TUSAŞ",
         "credit": "Foto: Wikimedia Commons · maket",
@@ -720,7 +761,11 @@ MANNED = [
     {
         "name": "GÖKBEY",
         "type": "Genel Maksat Helikopteri",
-        "desc": "TUSAŞ'ın geliştirdiği, yerli motorlu hafif sınıf genel maksat helikopteri.",
+        "desc": (
+            "TUSAŞ'ın 6 ton sınıfındaki genel maksat helikopteri. Yerli TS1400 motoruyla uçan ilk millî "
+            "helikopter olma özelliği taşıyor; arama-kurtarma, nakliye ve eğitim görevlerinde kullanılmak "
+            "üzere geliştirildi. İlk uçuşunu 2018'de yaptı."
+        ),
         "img": "img/insanli-gokbey.jpg",
         "maker": "TUSAŞ",
         "credit": "Foto: Wikimedia Commons",
@@ -731,7 +776,12 @@ SPACE = [
     {
         "name": "TÜRKSAT 6A",
         "type": "Haberleşme Uydusu",
-        "desc": "Türkiye'nin ilk yerli ve millî haberleşme uydusu; 2024'te yörüngeye gönderildi.",
+        "desc": (
+            "Türkiye'nin ilk yerli ve millî haberleşme uydusu. TUSAŞ, TÜBİTAK UZAY ve ASELSAN "
+            "işbirliğiyle üretildi ve Temmuz 2024'te yörüngeye fırlatıldı. Televizyon yayıncılığı ve "
+            "veri haberleşmesi yapıyor; Avrupa, Orta Doğu, Asya ve Afrika'yı kapsayan geniş bir hizmet "
+            "alanına sahip."
+        ),
         "img": "img/uzay-turksat6a.jpg",
         "maker": "TÜBİTAK UZAY",
         "credit": "Foto: Wikimedia Commons · maket",
@@ -740,7 +790,12 @@ SPACE = [
     {
         "name": "İMECE",
         "type": "Yüksek Çözünürlüklü Yer Gözlem Uydusu",
-        "desc": "Türkiye'nin ilk yerli ve millî yüksek çözünürlüklü görüntüleme uydusu (2023).",
+        "desc": (
+            "TÜBİTAK UZAY tarafından geliştirilen yüksek çözünürlüklü yer gözlem uydusu; Nisan 2023'te "
+            "fırlatıldı. Yaklaşık 1 metre çözünürlükle görüntü alabiliyor ve Türkiye'nin ilk yerli ve millî "
+            "görüntüleme uydusu kabul ediliyor. Afet yönetimi, tarım, haritacılık ve çevre izleme gibi "
+            "alanlara veri sağlıyor."
+        ),
         "img": "img/uzay-imece-temsili.jpg",
         "maker": "TÜBİTAK UZAY",
         "credit": "Görsel: temsilî çizim",
@@ -749,7 +804,12 @@ SPACE = [
     {
         "name": "GÖKTÜRK-2",
         "type": "Yer Gözlem Uydusu",
-        "desc": "Türkiye'nin yüksek çözünürlüklü yer gözlem uydusu; görüntüleme ve keşif görevleri yapar.",
+        "desc": (
+            "TÜBİTAK UZAY ve TUSAŞ işbirliğiyle üretilen yüksek çözünürlüklü yer gözlem uydusu; 2012'de "
+            "fırlatıldı. Yaklaşık 2,5 metre çözünürlükte görüntü alarak keşif, haritacılık ve afet izleme "
+            "görevlerinde kullanıldı. Türkiye'nin kendi imkânlarıyla geliştirdiği ilk yüksek çözünürlüklü "
+            "uydulardan biri."
+        ),
         "img": "img/uzay-gokturk.jpg",
         "maker": "TÜBİTAK UZAY",
         "credit": "Foto: Wikimedia Commons · maket",
@@ -761,8 +821,19 @@ CATS = [
     {
         "href": "insansiz.html",
         "kicker": "01 · Hava",
-        "title": "İnsansız Hava Araçları",
+        "num": "01",
+        "title": "Türkiye'nin İnsansız Hava Araçları",
         "desc": "Baykar ve TUSAŞ'ın SİHA, TİHA ve insansız savaş uçakları.",
+        "long": (
+            "Türkiye'nin insansız hava aracı ailesi, gözetleme yapan küçük dronlardan jet motorlu insansız "
+            "savaş uçaklarına kadar geniş bir yelpazeye yayılıyor. Baykar'ın Bayraktar TB2, Akıncı ve "
+            "Kızılelma'sı ile TUSAŞ'ın ANKA ve Aksungur'u; keşif, gözetleme, haberleşme ve taarruz "
+            "görevlerini insan riski olmadan yerine getiriyor. Bu araçlar tek başına bir uçak değil; yer "
+            "istasyonu, uçuş kontrol yazılımı ve mühimmatlarıyla birlikte bir sistem olarak geliştiriliyor. "
+            "Havacılık eğitiminde İHA'lar; aerodinamik, haberleşme, sensör ve yazılım bilgisinin bir arada "
+            "kullanıldığı en somut örnektir."
+        ),
+        "examples": ["Bayraktar TB2", "Akıncı", "Kızılelma", "ANKA-III"],
         "img": "img/akinci.jpg",
         "count": len(P),
         "mod": "cyan",
@@ -770,8 +841,18 @@ CATS = [
     {
         "href": "insanli.html",
         "kicker": "02 · Hava",
-        "title": "İnsanlı Hava Araçları",
+        "num": "02",
+        "title": "Türkiye'nin İnsanlı Hava Araçları",
         "desc": "HÜRJET, HÜRKUŞ, KAAN ve GÖKBEY gibi millî uçak ve helikopterler.",
+        "long": (
+            "Türkiye, uzun yıllar yabancı uçaklarla yürüttüğü eğitim ve görevleri artık kendi tasarladığı "
+            "araçlarla yapmaya hazırlanıyor. TUSAŞ'ın HÜRKUŞ'u temel uçuş eğitiminde, HÜRJET'i jet "
+            "eğitiminde ve hafif taarruzda, KAAN'ı ise 5. nesil muharip uçak sınıfında bu geçişin "
+            "taşıyıcıları. GÖKBEY helikopteri de aynı ailenin dikey uçuş ayağını oluşturuyor. Bu "
+            "projelerde gövde, motor, aviyonik ve yazılım alanlarında çalışacak teknik personele ihtiyaç "
+            "duyuluyor; okulumuzun uçak bakım eğitimi tam bu noktaya denk geliyor."
+        ),
+        "examples": ["HÜRJET", "HÜRKUŞ", "KAAN", "GÖKBEY"],
         "img": "img/insanli-hurjet.jpg",
         "count": len(MANNED),
         "mod": "gold",
@@ -779,8 +860,18 @@ CATS = [
     {
         "href": "uzay.html",
         "kicker": "03 · Uzay",
+        "num": "03",
         "title": "Türkiye'nin Uzay Araçları",
         "desc": "TÜRKSAT 6A, İMECE ve GÖKTÜRK-2 gibi yerli uydu ve uzay sistemleri.",
+        "long": (
+            "Türkiye'nin uzay programı haberleşme ve yer gözlem uydularıyla başladı ve bugün kendi "
+            "uydusunu tasarlayıp üretebilen bir noktaya geldi. TÜRKSAT 6A haberleşme, İMECE ve "
+            "GÖKTÜRK-2 ise görüntüleme görevlerinde kullanılıyor; afet yönetimi, tarım, haritacılık ve "
+            "güvenlik gibi alanlara veri sağlıyor. Bir uydu; yörünge mekaniği, optik, güç sistemleri ve "
+            "yer istasyonu haberleşmesinin birlikte çalıştığı karmaşık bir sistemdir. Millî Uzay Programı "
+            "ile bu alanda çalışacak mühendis ve teknisyen ihtiyacı da artıyor."
+        ),
+        "examples": ["TÜRKSAT 6A", "İMECE", "GÖKTÜRK-2"],
         "img": "img/uzay-turksat6a.jpg",
         "count": len(SPACE),
         "mod": "violet",
