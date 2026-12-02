@@ -998,6 +998,24 @@ def space_card(item):
 """
 
 
+def space_gallery():
+    first = SD.SPACE_GALLERY[0]
+    thumbs = "".join(
+        '<button class="gal__thumb%s" type="button" data-src="%s" data-title="%s" data-cap="%s">'
+        '<img src="%s" alt="%s" loading="lazy"><span>%s</span></button>'
+        % (" is-active" if i == 0 else "", src, title, cap, src, title, title)
+        for i, (src, title, cap) in enumerate(SD.SPACE_GALLERY)
+    )
+    return f"""      <figure class="gal">
+        <div class="gal__stage" role="button" tabindex="0" aria-label="Fotoğrafı büyüt">
+          <img class="gal__img" src="{first[0]}" alt="{first[1]}">
+          <span class="gal__zoom">Büyüt ⤢</span>
+        </div>
+        <figcaption class="gal__cap"><strong>{first[1]}</strong><span>{first[2]}</span></figcaption>
+        <div class="gal__strip">{thumbs}</div>
+      </figure>"""
+
+
 def space_page():
     jump = "".join(
         '<a class="space-nav__item" href="#%s">%s <span class="space-nav__num">%02d</span></a>'
@@ -1026,11 +1044,7 @@ def space_page():
 </section>
 """
 
-    shots = "".join(
-        '<figure class="shot"><img src="%s" alt="%s" loading="lazy"><figcaption>%s<small>%s</small></figcaption></figure>'
-        % (src, title, title, cap)
-        for src, title, cap in SD.SPACE_GALLERY
-    )
+    gallery = space_gallery()
 
     return head(
         "Türkiye'nin Uzay Araçları | " + SCHOOL,
@@ -1080,9 +1094,7 @@ def space_page():
         <h2 class="section__title">Uzay programından kareler</h2>
       </div>
     </div>
-    <div class="shots">
-      {shots}
-    </div>
+    {gallery}
   </div>
 </section>
 """ + foot()
