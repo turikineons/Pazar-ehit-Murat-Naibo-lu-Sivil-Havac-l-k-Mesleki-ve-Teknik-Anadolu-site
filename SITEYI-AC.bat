@@ -22,7 +22,9 @@ if errorlevel 1 (
 
 rem Site klasoru: public varsa onu, yoksa bu klasoru sun
 set "SITE=%~dp0"
-if exist "%~dp0public\index.html" set "SITE=%~dp0public"
+if "!SITE:~-1!"=="\" set "SITE=!SITE:~0,-1!"
+if exist "%~dp0public\index.html" set "SITE=%~dp0public\"
+if exist "%~dp0public\index.html" set "SITE=!SITE:~0,-1!"
 if not exist "!SITE!index.html" (
   echo.
   echo [HATA] index.html bulunamadi. Bu dosyayi sitenin yanina koyun.
