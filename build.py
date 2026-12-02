@@ -2,6 +2,8 @@
 """Site sayfalarını üretir: her İHA ve üretici için ayrı HTML sayfası."""
 import os
 
+import space_data as SD
+
 OUT = os.path.dirname(os.path.abspath(__file__)) + "/public"
 
 SCHOOL = "Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi"
@@ -621,15 +623,16 @@ def home_page():
     <h1 class="hero__title">Türkiye'nin Hava ve<br><em>Uzay Araçları</em></h1>
     <p class="hero__school">{SCHOOL}</p>
     <p class="hero__lead">
-      İnsansız hava araçlarından insanlı uçaklara, uydulardan uzay sistemlerine: millî
-      mühendislikle geliştirilen 15 aracı fotoğrafları ve açıklamalarıyla keşfedin.
+      İnsansız hava araçlarından insanlı uçaklara, gözlem ve haberleşme uydularına: millî
+      mühendislikle geliştirilen {len(P) + len(MANNED) + len(SD.SPACE_ITEMS)} aracı fotoğrafları ve
+      açıklamalarıyla keşfedin.
     </p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="#araclar">Araçları Keşfet</a>
       <a class="btn btn--ghost" href="okulumuz.html">Okulumuz</a>
     </div>
     <ul class="hero__meta">
-      <li><strong>15</strong> platform</li>
+      <li><strong>{len(P) + len(MANNED) + len(SD.SPACE_ITEMS)}</strong> platform</li>
       <li><strong>3</strong> kategori</li>
       <li><strong>100%</strong> millî mühendislik</li>
     </ul>
@@ -862,7 +865,7 @@ CATS = [
         "kicker": "03 · Uzay",
         "num": "03",
         "title": "Türkiye'nin Uzay Araçları",
-        "desc": "TÜRKSAT 6A, İMECE ve GÖKTÜRK-2 gibi yerli uydu ve uzay sistemleri.",
+        "desc": "Gözlem ve haberleşme uyduları, küp uydular ve yolda olan uzay projeleri.",
         "long": (
             "Türkiye'nin uzay programı haberleşme ve yer gözlem uydularıyla başladı ve bugün kendi "
             "uydusunu tasarlayıp üretebilen bir noktaya geldi. TÜRKSAT 6A haberleşme, İMECE ve "
@@ -871,9 +874,9 @@ CATS = [
             "yer istasyonu haberleşmesinin birlikte çalıştığı karmaşık bir sistemdir. Millî Uzay Programı "
             "ile bu alanda çalışacak mühendis ve teknisyen ihtiyacı da artıyor."
         ),
-        "examples": ["TÜRKSAT 6A", "İMECE", "GÖKTÜRK-2"],
+        "examples": ["TÜRKSAT 6A", "İMECE", "GÖKTÜRK-2", "RASAT"],
         "img": "img/uzay-turksat6a.jpg",
-        "count": len(SPACE),
+        "count": len(SD.SPACE_ITEMS),
         "mod": "violet",
     },
 ]
@@ -968,6 +971,219 @@ def gallery_page(items, title, sub, lead, desc):
 """ + foot()
 
 
+SPACE_GROUP_MAP = {g["key"]: g for g in SD.SPACE_GROUPS}
+
+
+def space_items(group):
+    return [i for i in SD.SPACE_ITEMS if i["group"] == group]
+
+
+def space_card(item):
+    grp = SPACE_GROUP_MAP[item["group"]]
+    note = '<span class="uav__note">%s</span>' % item["note"] if item.get("note") else ""
+    return f"""      <a class="uav" href="{item['slug']}.html">
+        <div class="uav__media">
+          <img class="uav__img" src="{item['img']}" alt="{item['name']}" loading="lazy">
+          <span class="uav__tag">{grp['title']}</span>
+          <span class="uav__year">{item['year']}</span>
+          {note}
+        </div>
+        <div class="uav__body">
+          <h3>{item['name']}</h3>
+          <p class="uav__type">{item['type']}</p>
+          <p class="uav__desc">{item['desc']}</p>
+          <span class="uav__more">Detaylı incele →</span>
+        </div>
+      </a>
+"""
+
+
+def space_page():
+    jump = "".join(
+        '<a class="space-nav__item" href="#%s">%s <span class="space-nav__num">%02d</span></a>'
+        % (g["key"], g["title"], len(space_items(g["key"])))
+        for g in SD.SPACE_GROUPS
+    )
+
+    sections = ""
+    for g in SD.SPACE_GROUPS:
+        items = space_items(g["key"])
+        cards = "".join(space_card(i) for i in items)
+        sections += f"""
+<section class="section section--tight" id="{g['key']}">
+  <div class="wrap">
+    <div class="section__head space-head">
+      <div>
+        <p class="eyebrow">{g['sub']}</p>
+        <h2 class="section__title">{g['title']}</h2>
+      </div>
+      <span class="space-head__count">{len(items)} araç</span>
+    </div>
+    <p class="page-lead space-lead">{g['lead']}</p>
+    <div class="grid">
+{cards}    </div>
+  </div>
+</section>
+"""
+
+    shots = "".join(
+        '<figure class="shot"><img src="%s" alt="%s" loading="lazy"><figcaption>%s<small>%s</small></figcaption></figure>'
+        % (src, title, title, cap)
+        for src, title, cap in SD.SPACE_GALLERY
+    )
+
+    return head(
+        "Türkiye'nin Uzay Araçları | " + SCHOOL,
+        "Türkiye'nin gözlem, haberleşme ve küçük uyduları ile yolda olan uzay projeleri; her uydu için detaylı sayfa.",
+        "iha",
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <a href="iha.html">Havacılık ve Uzay</a><span>/</span><em>Uzay Araçları</em>
+    </nav>
+    <h1 class="page-title">Türkiye'nin Uzay Araçları</h1>
+    <p class="page-sub">Gözlem · Haberleşme · Küçük uydular · Yolda olanlar</p>
+    <p class="page-lead">
+      {len(SD.SPACE_ITEMS)} uydu ve uzay projesi dört başlık altında toplandı. Her araca
+      tıklayarak kendi detay sayfasında künyesini, görevini ve fotoğraflarını inceleyebilirsiniz.
+    </p>
+    <div class="space-nav" role="navigation" aria-label="Uzay başlıkları">
+      {jump}
+    </div>
+  </div>
+</section>
+{sections}
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Not</p>
+        <h2 class="section__title">Uzay teleskobu var mı?</h2>
+      </div>
+    </div>
+    <p class="page-lead">
+      Türkiye'nin henüz yörüngede görev yapan bir uzay teleskobu uydusu bulunmuyor. Ülkenin en
+      büyük teleskobu, Erzurum'da kurulan ve yer tabanlı çalışan Doğu Anadolu Gözlemevi'ndeki
+      (DAG) 4 metrelik teleskoptur. Bu yüzden bu sayfada “teleskop uydusu” başlığı açılmadı;
+      böyle bir uydu, program kapsamında geliştirilirse ayrı başlık olarak eklenecek.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Galeri</p>
+        <h2 class="section__title">Uzay programından kareler</h2>
+      </div>
+    </div>
+    <div class="shots">
+      {shots}
+    </div>
+  </div>
+</section>
+""" + foot()
+
+
+def space_detail_page(item):
+    grp = SPACE_GROUP_MAP[item["group"]]
+    siblings = space_items(item["group"])
+    idx = siblings.index(item)
+    prev_p = siblings[idx - 1] if idx > 0 else None
+    next_p = siblings[idx + 1] if idx < len(siblings) - 1 else None
+
+    specs = "".join(
+        '<div class="spec"><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in item["specs"]
+    )
+    long_html = "".join("<p>%s</p>" % t for t in item["long"])
+    note = '<span class="uav__note">%s</span>' % item["note"] if item.get("note") else ""
+
+    gallery = ""
+    if len(item["images"]) > 1:
+        gallery = (
+            '<div class="wrap detail__gallery">'
+            + "".join(
+                '<figure><img src="%s" alt="%s" loading="lazy"><figcaption>%s · %s</figcaption></figure>'
+                % (src, item["name"], item["name"], item["credit"])
+                for src in item["images"][1:]
+            )
+            + "</div>"
+        )
+
+    pager = '<nav class="pager" aria-label="Diğer uzay araçları"><div class="pager__inner">'
+    if prev_p:
+        pager += '<a class="pager__item" href="%s.html"><span>← Önceki</span><strong>%s</strong></a>' % (prev_p["slug"], prev_p["name"])
+    else:
+        pager += '<a class="pager__item" href="uzay.html#%s"><span>←</span><strong>%s</strong></a>' % (grp["key"], grp["title"])
+    if next_p:
+        pager += '<a class="pager__item pager__item--next" href="%s.html"><span>Sonraki →</span><strong>%s</strong></a>' % (next_p["slug"], next_p["name"])
+    else:
+        pager += '<a class="pager__item pager__item--next" href="uzay.html#%s"><span>→</span><strong>%s</strong></a>' % (grp["key"], grp["title"])
+    pager += "</div></nav>"
+
+    related = "".join(
+        '<a class="space-rel" href="%s.html"><span>%s</span><strong>%s</strong></a>'
+        % (x["slug"], x["year"], x["name"])
+        for x in siblings if x["slug"] != item["slug"]
+    )
+
+    return head(
+        "%s | %s" % (item["name"], SCHOOL),
+        item["desc"],
+        "iha",
+    ) + f"""
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="index.html">Ana Sayfa</a><span>/</span>
+      <a href="iha.html">Araçlar</a><span>/</span>
+      <a href="uzay.html">Uzay Araçları</a><span>/</span>
+      <a href="uzay.html#{grp['key']}">{grp['title']}</a><span>/</span>
+      <em>{item['name']}</em>
+    </nav>
+    <span class="pill pill--maker">{grp['title']}</span>
+    <h1 class="page-title">{item['name']}</h1>
+    <p class="page-sub">{item['type']} · {item['year']}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap detail">
+    <div class="detail__media">
+      <img src="{item['images'][0]}" alt="{item['name']}">
+      <div class="detail__badges">
+        {note}
+      </div>
+      <p class="detail__credit">{item['credit']}</p>
+    </div>
+
+    <aside class="detail__aside">
+      <h2 class="detail__h">Teknik künye</h2>
+      <dl class="specs">{specs}</dl>
+      <a class="btn btn--primary" href="uzay.html#{grp['key']}">Tüm {grp['title']}</a>
+    </aside>
+  </div>
+
+  <div class="wrap detail__text">
+    <h2 class="detail__h">Tarihçe ve görev</h2>
+    {long_html}
+  </div>
+
+  {gallery}
+
+  <div class="wrap space-rel-wrap">
+    <h2 class="detail__h">{grp['title']} içindeki diğer araçlar</h2>
+    <div class="space-rel-list">{related}</div>
+  </div>
+
+  <div class="wrap">{pager}</div>
+</section>
+""" + foot()
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     files = {
@@ -981,19 +1197,16 @@ def main():
             "TUSAŞ tarafından geliştirilen insanlı uçak ve helikopterler.",
             "Türkiye'nin insanlı hava araçları: HÜRJET, HÜRKUŞ, KAAN ve GÖKBEY.",
         ),
-        "uzay.html": gallery_page(
-            SPACE,
-            "Türkiye'nin Uzay Araçları",
-            "Uydu · Gözlem · Haberleşme",
-            "TÜBİTAK UZAY tarafından geliştirilen yerli uydu ve uzay sistemleri.",
-            "Türkiye'nin uzay araçları: TÜRKSAT 6A, İMECE ve GÖKTÜRK-2.",
-        ),
+        "uzay.html": space_page(),
         "baykar.html": maker_page("baykar", BAYKAR_INTRO),
         "tusas.html": maker_page("tusas", TUSAS_INTRO),
         "okulumuz.html": okul_page(),
     }
     for i, p in enumerate(P):
         files[p["slug"] + ".html"] = detail_page(p, i)
+
+    for item in SD.SPACE_ITEMS:
+        files[item["slug"] + ".html"] = space_detail_page(item)
 
     for name, html in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
