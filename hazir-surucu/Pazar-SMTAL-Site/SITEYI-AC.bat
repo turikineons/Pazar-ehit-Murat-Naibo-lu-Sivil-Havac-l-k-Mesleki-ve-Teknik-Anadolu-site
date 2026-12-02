@@ -20,12 +20,15 @@ if errorlevel 1 (
   set "PY=py"
 )
 
-rem Site klasoru: public varsa onu, yoksa bu klasoru sun
+rem Site klasoru: bu klasorde public varsa public, yoksa klasorun kendisi
 set "SITE=%~dp0"
-if exist "%~dp0public\index.html" set "SITE=%~dp0public"
-if not exist "!SITE!index.html" (
+if "!SITE:~-1!"=="\" set "SITE=!SITE:~0,-1!"
+if exist "!SITE!\public\index.html" set "SITE=!SITE!\public"
+
+if not exist "!SITE!\index.html" (
   echo.
-  echo [HATA] index.html bulunamadi. Bu dosyayi sitenin yanina koyun.
+  echo [HATA] index.html bulunamadi: !SITE!
+  echo Bu dosyayi sitenin index.html dosyasiyla ayni klasore koyun.
   echo.
   pause
   exit /b 1
@@ -45,6 +48,7 @@ echo ==========================================================
 echo   Pazar Sehit Murat Naiboglu Sivil Havacilik MTAL
 echo   Yerel site sunucusu baslatiliyor...
 echo.
+echo   Klasor: !SITE!
 echo   Adres : http://127.0.0.1:!PORT!/index.html
 echo   Kapat : Bu pencerede Ctrl + C
 echo ==========================================================
