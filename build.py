@@ -189,7 +189,7 @@ NAV = [
     ("iha.html", "İHA'lar", "iha"),
     ("baykar.html", "Baykar", "baykar"),
     ("tusas.html", "TUSAŞ", "tusas"),
-    ("okulumuz.html", "Okulumuz", "okul"),
+    ("okulumuz.html", "Hakkımızda", "okul"),
 ]
 
 
@@ -455,18 +455,42 @@ def maker_page(key, intro):
 
 
 def okul_page():
+    photos = "".join(
+        '<img src="%s" alt="" loading="lazy">' % s
+        for s in ["img/okul-6.jpg", "img/okul-1.jpg", "img/okul-3.jpg",
+                  "img/okul-2.jpg", "img/okul-8.jpg", "img/okul-5.jpg"]
+    )
+    strip = "".join(
+        '<figure class="shot"><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>'
+        % (src, cap, cap)
+        for src, cap in [
+            ("img/okul-1.jpg", "Doğa ve kültür gezisi"),
+            ("img/okul-2.jpg", "18 Mart programı"),
+            ("img/okul-3.jpg", "Verimli ders çalışma semineri"),
+            ("img/okul-6.jpg", "Takım çalışması etkinliği"),
+            ("img/okul-8.jpg", "Sağlık ve güvenlik semineri"),
+            ("img/okul-5.jpg", "Öğretmenler kurulu"),
+        ]
+    )
     return head(
-        "Okulumuz | " + SCHOOL,
-        "Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi hakkında.",
+        "Hakkımızda | " + SCHOOL,
+        "Pazar Şehit Murat Naiboğlu Sivil Havacılık MTAL hakkında: eğitim alanları, atölyeler, etkinlikler.",
         "okul",
     ) + f"""
-<section class="page-head">
-  <div class="wrap">
+<section class="about-hero">
+  <div class="about-hero__photos" aria-hidden="true">
+    {photos}
+  </div>
+  <div class="wrap about-hero__inner">
     <nav class="crumbs" aria-label="Sayfa yolu">
-      <a href="index.html">Ana Sayfa</a><span>/</span><em>Okulumuz</em>
+      <a href="index.html">Ana Sayfa</a><span>/</span><em>Hakkımızda</em>
     </nav>
-    <h1 class="page-title">Okulumuz</h1>
-    <p class="page-sub">Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</p>
+    <p class="eyebrow">Hakkımızda</p>
+    <h1 class="page-title">Havacılığa ilk adım</h1>
+    <p class="page-lead">
+      Pazar Şehit Murat Naiboğlu Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi;
+      sivil havacılık alanında mesleki ve teknik eğitim veren bir Anadolu lisesidir.
+    </p>
   </div>
 </section>
 
@@ -476,26 +500,90 @@ def okul_page():
       <img src="assets/logo.jpg" alt="Okul logosu" class="about__logo">
     </div>
     <div class="about__text">
-      <h2 class="section__title">Havacılığa ilk adım</h2>
+      <h2 class="section__title">Okulumuzu tanıyın</h2>
       <p>
-        Okulumuz, sivil havacılık alanında mesleki ve teknik eğitim veren bir Anadolu lisesidir.
-        Öğrencilerini hava aracı bakımı, uçuş teorisi ve havacılık teknolojileri alanlarında
-        geleceğe hazırlar.
+        Okulumuz, öğrencilerini hava aracı bakımı, uçuş teorisi ve havacılık teknolojileri
+        alanlarında geleceğe hazırlar. Eğitim; sınıf derslerinin yanında atölye ve uygulama
+        çalışmalarıyla desteklenir.
       </p>
       <p>
-        Bu web sitesi, öğrencilerimizin Türk havacılık sanayisini tanıması ve insansız hava
-        araçları alanındaki gelişmeleri takip etmesi amacıyla <strong>eğitim amacıyla</strong>
-        hazırlanmıştır. Ticari bir amacı yoktur.
+        Okulumuz, Sivil Havacılık Genel Müdürlüğü'nün <strong>SHY-66 modül kredilendirmesi</strong>
+        yapılan okullar listesinde yer alır; bu, verilen havacılık eğitiminin ulusal ölçütlerle
+        uyumlu olduğunu gösterir.
       </p>
       <ul class="about__list">
-        <li>Sivil havacılık teknik eğitimi</li>
+        <li>Uçak Bakım Alanı · Uçak Gövde-Motor</li>
         <li>Havacılık teknolojileri ve bakım dersleri</li>
-        <li>Millî teknoloji farkındalığı</li>
+        <li>Millî teknoloji ve İHA farkındalığı</li>
       </ul>
       <p class="about__cta">
-        <a class="btn btn--primary" href="iha.html">İHA Galerisine Git</a>
+        <a class="btn btn--primary" href="iha.html">Havacılık ve Uzayı Keşfet</a>
       </p>
     </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Eğitim Alanları</p>
+        <h2 class="section__title">Ne öğreniyoruz?</h2>
+      </div>
+    </div>
+    <div class="info-cards">
+      <article class="info-card">
+        <span class="info-card__num">01</span>
+        <h3>Uçak Bakım Alanı</h3>
+        <p>Uçak gövde-motor sistemleri, bakım esasları ve teknik dokümantasyon üzerine uygulamalı eğitim.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-card__num">02</span>
+        <h3>Havacılık Teknolojileri</h3>
+        <p>Uçuş teorisi, hava aracı sistemleri ve havacılıkta kullanılan temel teknolojiler.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-card__num">03</span>
+        <h3>Atölye ve Uygulama</h3>
+        <p>Derslerde öğrenilen bilgilerin atölye çalışmaları ve projelerle pekiştirilmesi.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Etkinlikler ve Projeler</p>
+        <h2 class="section__title">Okulumuzdan kareler</h2>
+      </div>
+    </div>
+    <div class="shots">
+      {strip}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">Misyon &amp; Vizyon</p>
+        <h2 class="section__title">Neden bu okul?</h2>
+      </div>
+    </div>
+    <div class="info-cards info-cards--two">
+      <article class="info-card">
+        <h3>Misyonumuz</h3>
+        <p>Havacılık sektörünün ihtiyaç duyduğu, teknik bilgiyle donanmış, disiplinli ve millî teknolojiye ilgi duyan bireyler yetiştirmek.</p>
+      </article>
+      <article class="info-card">
+        <h3>Vizyonumuz</h3>
+        <p>Bölgesinde sivil havacılık eğitiminde öne çıkan; atölyesi, öğretmeni ve projeleriyle örnek gösterilen bir okul olmak.</p>
+      </article>
+    </div>
+    <p class="about-note">Resmî bilgi ve duyurular için okul sitemiz: <a href="https://pshmtal.meb.k12.tr/" target="_blank" rel="noopener">pshmtal.meb.k12.tr</a></p>
   </div>
 </section>
 """ + foot()
