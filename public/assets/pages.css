@@ -267,6 +267,16 @@
   max-width: 62ch;
   margin-bottom: 1.6rem;
 }
+.space-note {
+  margin-top: 20px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.space-note a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
 .uav__year {
   position: absolute;
   right: .7rem;

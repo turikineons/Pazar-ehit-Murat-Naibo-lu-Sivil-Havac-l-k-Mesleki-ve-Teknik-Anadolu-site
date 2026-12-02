@@ -1015,12 +1015,25 @@ def space_gallery():
       </figure>"""
 
 
-def space_page():
-    jump = "".join(
-        '<a class="space-nav__item" href="#%s">%s <span class="space-nav__num">%02d</span></a>'
-        % (g["key"], g["title"], len(space_items(g["key"])))
+def space_cat_cards():
+    return "".join(
+        f"""      <a class="catcard" href="#{g['key']}">
+        <div class="catcard__media">
+          <img src="{g['img']}" alt="{g['title']}" loading="lazy">
+        </div>
+        <div class="catcard__body">
+          <h3>{g['title']}</h3>
+          <span class="catcard__more">Daha fazla bilgi için tıkla →</span>
+        </div>
+      </a>
+"""
         for g in SD.SPACE_GROUPS
+        if g["key"] != "yolda"
     )
+
+
+def space_page():
+    jump = space_cat_cards()
 
     sections = ""
     for g in SD.SPACE_GROUPS:
@@ -1062,9 +1075,16 @@ def space_page():
       {len(SD.SPACE_ITEMS)} uydu ve uzay projesi dört başlık altında toplandı. Her araca
       tıklayarak kendi detay sayfasında künyesini, görevini ve fotoğraflarını inceleyebilirsiniz.
     </p>
-    <div class="space-nav" role="navigation" aria-label="Uzay başlıkları">
-      {jump}
-    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="catcards">
+{jump}    </div>
+    <p class="space-note">
+      Ayrıca aşağıda <a href="#yolda">Yolda Olan Projeler</a> başlığı da yer alıyor.
+    </p>
   </div>
 </section>
 {sections}
