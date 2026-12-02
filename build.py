@@ -591,26 +591,23 @@ def okul_page():
 """ + foot()
 
 
+def cat_card(c):
+    return f"""      <a class="catcard catcard--{c['mod']}" href="{c['href']}">
+        <div class="catcard__media">
+          <img src="{c['img']}" alt="{c['title']}" loading="lazy">
+        </div>
+        <div class="catcard__body">
+          <h3>{c['title']}</h3>
+          <span class="catcard__more">Daha fazla bilgi için tıkla →</span>
+        </div>
+      </a>
+"""
+
+
 def home_page():
     featured = [P[0], P[2], P[7]]
     cards = "".join(card(p) for p in featured)
-    features = "".join(
-        f"""    <article class="feature{' feature--rev' if i % 2 else ''}">
-      <div class="feature__media">
-        <img src="{c['img']}" alt="{c['title']}" loading="lazy">
-        <span class="feature__num">{c['num']} · {c['count']:02d} platform</span>
-      </div>
-      <div class="feature__body">
-        <p class="eyebrow">{c['kicker']}</p>
-        <h3>{c['title']}</h3>
-        <p>{c['long']}</p>
-        <ul class="feature__list">{''.join('<li>%s</li>' % e for e in c['examples'])}</ul>
-        <a class="feature__link" href="{c['href']}">Fotoğraflarla incele →</a>
-      </div>
-    </article>
-"""
-        for i, c in enumerate(CATS)
-    )
+    features = "".join(cat_card(c) for c in CATS)
     return head(
         SCHOOL + " | Türkiye'nin Hava ve Uzay Araçları",
         "Türkiye'nin insansız hava araçları, insanlı uçakları ve uzay araçları: fotoğraflar ve açıklamalarla.",
@@ -649,7 +646,9 @@ def home_page():
       </div>
       <a class="link-more" href="iha.html">Tüm kategoriler →</a>
     </div>
-{features}  </div>
+    <div class="catcards">
+{features}    </div>
+  </div>
 </section>
 
 <section class="section">
