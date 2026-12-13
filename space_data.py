@@ -14,7 +14,7 @@ SPACE_GROUPS = [
             "afet yönetimi için görüntü üretir. Bu gruptaki uydular Dünya'nın yüzeyini farklı "
             "çözünürlüklerde fotoğraflar."
         ),
-        "img": "img/uzay-gokturk2.jpg",
+        "img": "img/uzay-imece.jpg",
     },
     {
         "key": "haberlesme",
