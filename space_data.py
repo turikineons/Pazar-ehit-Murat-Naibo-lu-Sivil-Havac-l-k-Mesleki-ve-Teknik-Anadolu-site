@@ -744,13 +744,13 @@ SPACE_ITEMS = [
 
 SPACE_GALLERY = [
     ("img/uzay-turksat6a.jpg", "TÜRKSAT 6A maketi", "Türkiye'nin ilk millî haberleşme uydusu"),
-    ("img/uzay-gokturk.jpg", "GÖKTÜRK-2 maketi", "Yüksek çözünürlüklü yer gözlem uydusu"),
+    ("img/uzay-gokturk2.jpg", "GÖKTÜRK-2", "Yüksek çözünürlüklü yer gözlem uydusu"),
     ("img/uzay-turksat4b.jpg", "TÜRKSAT 4B maketi", "TEKNOFEST 2022'de sergilenen maket"),
-    ("img/uzay-imece-temsili.jpg", "İMECE (temsilî)", "Yerli yüksek çözünürlüklü gözlem uydusu"),
-    ("img/uzay-gozlem-temsili.jpg", "Gözlem uydusu (temsilî)", "Yer gözlem uydusu çizimi"),
-    ("img/uzay-haberlesme-temsili.jpg", "Haberleşme uydusu (temsilî)", "Jeostasyonel uydu çizimi"),
-    ("img/uzay-kup-temsili.jpg", "Küp uydu (temsilî)", "CubeSat çizimi"),
-    ("img/uzay-sar-temsili.jpg", "SAR uydusu (temsilî)", "Radar görüntüleme uydusu çizimi"),
-    ("img/uzay-firlatma-temsili.jpg", "Fırlatma (temsilî)", "Yörüngeye yerleştirme çizimi"),
-    ("img/uzay-ay-temsili.jpg", "Ay aracı (temsilî)", "Ay Araştırma Programı çizimi"),
+    ("img/uzay-imece.jpg", "İMECE", "Yerli yüksek çözünürlüklü gözlem uydusu"),
+    ("img/uzay-gokturk1.jpg", "GÖKTÜRK-1 maketi", "IDEF 2015'te sergilenen maket"),
+    ("img/uzay-turksat5a.jpg", "TÜRKSAT 5A", "Yüksek kapasiteli haberleşme uydusu"),
+    ("img/uzay-itupsat1.jpg", "İTÜpSAT1", "Türkiye'nin ilk üniversite küp uydusu"),
+    ("img/uzay-gokturk3.jpg", "GÖKTÜRK-3 (SAR)", "Radar görüntüleme uydusu projesi"),
+    ("img/uzay-firlatma.jpg", "Fırlatma anı", "TÜRKSAT 6A'nın Falcon 9 ile fırlatılışı"),
+    ("img/uzay-ayap1.jpg", "AYAP-1 görev arması", "Ay Araştırma Programı"),
 ]
