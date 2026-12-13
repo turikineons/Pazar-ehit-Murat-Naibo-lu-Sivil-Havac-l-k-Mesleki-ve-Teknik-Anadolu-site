@@ -119,8 +119,7 @@ P = [
             ("Üretici", "Baykar"),
         ],
         "images": ["img/kalkan-gen.jpg"],
-        "credit": "Görsel: temsilî çizim (tanıtım amaçlı)",
-        "note": "Temsili görsel",
+        "credit": "Foto: TUSAŞ",
     },
     {
         "slug": "anka",
@@ -182,7 +181,7 @@ P = [
             ("Tasarım", "Düşük radar görünürlüğü"),
             ("Üretici", "TUSAŞ"),
         ],
-        "images": ["img/anka3-temsili.jpg"],
+        "images": ["img/anka3.jpg"],
         "credit": "Görsel: temsilî çizim (tanıtım amaçlı)",
         "note": "Temsili görsel",
     },
@@ -284,9 +283,10 @@ def foot():
     <details class="credits">
       <summary>Görsel kaynakları ve lisanslar</summary>
       <p>
-        Fotoğraflar Wikimedia Commons'tan alınmıştır; CC0, CC BY 4.0 ve CC BY-SA 4.0 lisansları
-        kapsamında eğitim amacıyla kullanılmaktadır. Bayraktar Kalkan ve ANKA-III için gerçek
-        fotoğraf bulunamadığından temsilî görsel kullanılmıştır.
+        Fotoğraf ve görseller TÜBİTAK UZAY, TUSAŞ, TÜRKSAT A.Ş., ASELSAN, Delta V, AMSAT-UK,
+        NanoSats.eu, BELSPO ve Wikimedia Commons arşivlerinden alınmıştır; eğitim amacıyla,
+        kaynağı belirtilerek kullanılmaktadır. TÜRKSAT 1A, 1B, 1C ve 2A ile Bayraktar Kalkan
+        (GEN) için doğrulanabilir gerçek fotoğraf bulunamadığından temsilî görsel kullanılmıştır.
       </p>
     </details>
 

@@ -14,7 +14,7 @@ SPACE_GROUPS = [
             "afet yönetimi için görüntü üretir. Bu gruptaki uydular Dünya'nın yüzeyini farklı "
             "çözünürlüklerde fotoğraflar."
         ),
-        "img": "img/uzay-gozlem-temsili.jpg",
+        "img": "img/uzay-gokturk2.jpg",
     },
     {
         "key": "haberlesme",
@@ -25,7 +25,7 @@ SPACE_GROUPS = [
             "hizmet yelpazesi sunar. 1994'te başlayan kuşak, 2024'te fırlatılan TÜRKSAT 6A ile "
             "kendi uydusunu üretebilen bir programa dönüştü."
         ),
-        "img": "img/uzay-haberlesme-temsili.jpg",
+        "img": "img/uzay-turksat6a.jpg",
     },
     {
         "key": "kucuk",
@@ -36,7 +36,7 @@ SPACE_GROUPS = [
             "kapısıdır. Birkaç kilogram ağırlığındaki bu uydular, gerçek yörünge koşullarında "
             "haberleşme ve sensör denemesi yapma imkânı verir."
         ),
-        "img": "img/uzay-kup-temsili.jpg",
+        "img": "img/uzay-aselsat.jpg",
     },
     {
         "key": "yolda",
@@ -46,7 +46,7 @@ SPACE_GROUPS = [
             "Bu başlıktaki araçlar henüz yörüngede değil; tasarım, üretim veya fırlatma hazırlığı "
             "aşamasında. Tarihler kurum duyurularına göre değişebilir."
         ),
-        "img": "img/uzay-sar-temsili.jpg",
+        "img": "img/uzay-gokturk3.jpg",
     },
 ]
 
@@ -59,10 +59,9 @@ SPACE_ITEMS = [
         "type": "Yer Gözlem Uydusu",
         "year": "2003",
         "maker": "BİLTEN · TÜBİTAK UZAY",
-        "img": "img/uzay-gozlem-temsili.jpg",
-        "images": ["img/uzay-gozlem-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-bilsat.jpg",
+        "images": ["img/uzay-bilsat.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: BELSPO / SSTL",
         "desc": (
             "Türkiye'nin ilk yer gözlem uydusu. 2003'te yörüngeye gönderildi ve ülkeye ilk kez "
             "kendi görüntüleme verisini kazandırdı."
@@ -94,10 +93,9 @@ SPACE_ITEMS = [
         "type": "Yer Gözlem Uydusu",
         "year": "2011",
         "maker": "TÜBİTAK UZAY",
-        "img": "img/uzay-gozlem-temsili.jpg",
-        "images": ["img/uzay-gozlem-temsili.jpg", "img/uzay-gokturk.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-rasat.jpg",
+        "images": ["img/uzay-rasat.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: TÜBİTAK UZAY",
         "desc": (
             "TÜBİTAK UZAY tarafından tasarlanıp üretilen ilk yerli yer gözlem uydusu; 2011'den "
             "2022'ye kadar görüntü sağladı."
@@ -128,10 +126,9 @@ SPACE_ITEMS = [
         "type": "Yüksek Çözünürlüklü Yer Gözlem Uydusu",
         "year": "2012",
         "maker": "TUSAŞ · TÜBİTAK UZAY",
-        "img": "img/uzay-gokturk.jpg",
-        "images": ["img/uzay-gokturk.jpg", "img/uzay-gozlem-temsili.jpg"],
-        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0 · maket",
-        "note": "Maket",
+        "img": "img/uzay-gokturk2.jpg",
+        "images": ["img/uzay-gokturk2.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Görsel: TUSAŞ",
         "desc": (
             "TUSAŞ ve TÜBİTAK UZAY işbirliğiyle üretilen, 2,5 metre çözünürlüklü yer gözlem "
             "uydusu; 2012'de fırlatıldı."
@@ -161,10 +158,9 @@ SPACE_ITEMS = [
         "type": "Yüksek Çözünürlüklü Yer Gözlem Uydusu",
         "year": "2016",
         "maker": "TUSAŞ · TÜBİTAK UZAY · ASELSAN",
-        "img": "img/uzay-gozlem-temsili.jpg",
-        "images": ["img/uzay-gozlem-temsili.jpg", "img/uzay-gokturk.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-gokturk1.jpg",
+        "images": ["img/uzay-gokturk1.jpg", "img/uzay-gokturk2.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0",
         "desc": (
             "Yaklaşık 80 santimetre çözünürlüğe inen, Türkiye'nin en yüksek çözünürlüklü gözlem "
             "uydularından biri; 2016'da fırlatıldı."
@@ -195,10 +191,9 @@ SPACE_ITEMS = [
         "type": "Yüksek Çözünürlüklü Yer Gözlem Uydusu",
         "year": "2023",
         "maker": "TÜBİTAK UZAY",
-        "img": "img/uzay-imece-temsili.jpg",
-        "images": ["img/uzay-imece-temsili.jpg", "img/uzay-gozlem-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-imece.jpg",
+        "images": ["img/uzay-imece.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: TÜBİTAK UZAY",
         "desc": (
             "Yaklaşık 1 metre altı çözünürlükle görüntü alan, Türkiye'nin ilk yerli ve millî "
             "yüksek çözünürlüklü görüntüleme uydusu."
@@ -354,10 +349,9 @@ SPACE_ITEMS = [
         "type": "Haberleşme Uydusu",
         "year": "2008",
         "maker": "Thales Alenia Space · TÜRKSAT",
-        "img": "img/uzay-haberlesme-temsili.jpg",
-        "images": ["img/uzay-haberlesme-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-turksat3a.jpg",
+        "images": ["img/uzay-turksat3a.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Görsel: TÜRKSAT A.Ş.",
         "desc": (
             "Yüksek güçlü yayın kapasitesiyle Türkiye'nin uydu yayıncılığında kapasitesini "
             "artıran uydu."
@@ -385,10 +379,9 @@ SPACE_ITEMS = [
         "type": "Haberleşme Uydusu",
         "year": "2014",
         "maker": "Mitsubishi Electric · TÜRKSAT",
-        "img": "img/uzay-haberlesme-temsili.jpg",
-        "images": ["img/uzay-haberlesme-temsili.jpg", "img/uzay-turksat4b.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-turksat4a.jpg",
+        "images": ["img/uzay-turksat4a.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Görsel: TÜRKSAT A.Ş.",
         "desc": (
             "Geniş kapsama alanı ve yüksek kapasitesiyle kuşağın en güçlü uydularından biri."
         ),
@@ -417,9 +410,8 @@ SPACE_ITEMS = [
         "year": "2015",
         "maker": "Mitsubishi Electric · TÜRKSAT",
         "img": "img/uzay-turksat4b.jpg",
-        "images": ["img/uzay-turksat4b.jpg", "img/uzay-haberlesme-temsili.jpg"],
-        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0 · TEKNOFEST 2022 maketi",
-        "note": "Maket",
+        "images": ["img/uzay-turksat4b.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0",
         "desc": (
             "TÜRKSAT 4A'nın yedeği olarak 50 derece doğu konumunda konuşlandırılan haberleşme "
             "uydusu."
@@ -448,10 +440,9 @@ SPACE_ITEMS = [
         "type": "Haberleşme Uydusu",
         "year": "2021",
         "maker": "Airbus · TÜRKSAT",
-        "img": "img/uzay-haberlesme-temsili.jpg",
-        "images": ["img/uzay-haberlesme-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-turksat5a.jpg",
+        "images": ["img/uzay-turksat5a.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Görsel: TÜRKSAT A.Ş.",
         "desc": (
             "Kuşağın yeni nesil uydularından biri; 31 derece doğu konumunda hizmet veriyor."
         ),
@@ -479,10 +470,9 @@ SPACE_ITEMS = [
         "type": "Yüksek Kapasiteli Haberleşme Uydusu",
         "year": "2021",
         "maker": "Airbus · TÜRKSAT",
-        "img": "img/uzay-haberlesme-temsili.jpg",
-        "images": ["img/uzay-haberlesme-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-turksat5b.jpg",
+        "images": ["img/uzay-turksat5b.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Görsel: TÜRKSAT A.Ş.",
         "desc": (
             "Türkiye'nin en yüksek kapasiteli haberleşme uydusu; 42 derece doğu konumunda."
         ),
@@ -511,9 +501,8 @@ SPACE_ITEMS = [
         "year": "2024",
         "maker": "TUSAŞ · TÜBİTAK UZAY · ASELSAN",
         "img": "img/uzay-turksat6a.jpg",
-        "images": ["img/uzay-turksat6a.jpg", "img/uzay-haberlesme-temsili.jpg"],
-        "credit": "Foto: Wikimedia Commons · CC BY-SA 4.0 · maket",
-        "note": "Maket",
+        "images": ["img/uzay-turksat6a.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: Wikimedia Commons · CC BY 4.0",
         "desc": (
             "Türkiye'nin ilk yerli ve millî haberleşme uydusu; Temmuz 2024'te yörüngeye fırlatıldı."
         ),
@@ -543,10 +532,9 @@ SPACE_ITEMS = [
         "type": "1U CubeSat",
         "year": "2009",
         "maker": "İstanbul Teknik Üniversitesi",
-        "img": "img/uzay-kup-temsili.jpg",
-        "images": ["img/uzay-kup-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-itupsat1.jpg",
+        "images": ["img/uzay-itupsat1.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: Nanosats.eu",
         "desc": (
             "Türkiye'nin ilk öğrenci uydusu; 2009'da Hindistan'dan fırlatılan 1U CubeSat."
         ),
@@ -574,10 +562,9 @@ SPACE_ITEMS = [
         "type": "3U CubeSat",
         "year": "2013",
         "maker": "TÜRKSAT · İTÜ",
-        "img": "img/uzay-kup-temsili.jpg",
-        "images": ["img/uzay-kup-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-turksat3usat.jpg",
+        "images": ["img/uzay-turksat3usat.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: AMSAT-UK",
         "desc": (
             "TÜRKSAT ve İTÜ işbirliğiyle geliştirilen 3U küp uydu; amatör telsiz haberleşmesi "
             "denemeleri yaptı."
@@ -605,10 +592,9 @@ SPACE_ITEMS = [
         "type": "3U CubeSat",
         "year": "2018",
         "maker": "UBAK · İTÜ",
-        "img": "img/uzay-kup-temsili.jpg",
-        "images": ["img/uzay-kup-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-ubakusat.jpg",
+        "images": ["img/uzay-ubakusat.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: AMSAT-UK",
         "desc": (
             "Ulaştırma Bakanlığı ve İTÜ işbirliğiyle geliştirilen, amatör telsiz deneyleri yapan "
             "3U küp uydu."
@@ -636,10 +622,9 @@ SPACE_ITEMS = [
         "type": "3U CubeSat",
         "year": "2021",
         "maker": "ASELSAN",
-        "img": "img/uzay-kup-temsili.jpg",
-        "images": ["img/uzay-kup-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-aselsat.jpg",
+        "images": ["img/uzay-aselsat.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: Nanosats.eu",
         "desc": (
             "ASELSAN tarafından geliştirilen küçük uydu; yeni haberleşme ve görüntüleme "
             "teknolojilerini yörüngede denedi."
@@ -668,10 +653,9 @@ SPACE_ITEMS = [
         "type": "PocketQube",
         "year": "2022",
         "maker": "Zonguldak Bülent Ecevit Üniversitesi",
-        "img": "img/uzay-kup-temsili.jpg",
-        "images": ["img/uzay-kup-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-grizu.jpg",
+        "images": ["img/uzay-grizu.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Foto: Nanosats.eu",
         "desc": (
             "Zonguldak Bülent Ecevit Üniversitesi öğrencilerinin geliştirdiği, 5×5×5 santimetrelik "
             "cep uydusu."
@@ -701,10 +685,9 @@ SPACE_ITEMS = [
         "type": "Radar Görüntüleme Uydusu",
         "year": "Geliştirme",
         "maker": "TUSAŞ · ASELSAN · TÜBİTAK UZAY",
-        "img": "img/uzay-sar-temsili.jpg",
-        "images": ["img/uzay-sar-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-gokturk3.jpg",
+        "images": ["img/uzay-gokturk3.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Görsel: TUSAŞ",
         "desc": (
             "Sentetik açıklıklı radar (SAR) ile gece ve bulutlu havada da görüntü alabilen, "
             "geliştirme aşamasındaki uydu."
@@ -733,10 +716,9 @@ SPACE_ITEMS = [
         "type": "Ay Araştırma Programı Aracı",
         "year": "Program",
         "maker": "TÜBİTAK UZAY · TUSAŞ",
-        "img": "img/uzay-ay-temsili.jpg",
-        "images": ["img/uzay-ay-temsili.jpg", "img/uzay-firlatma-temsili.jpg"],
-        "credit": TEMS_CREDIT,
-        "note": TEMS,
+        "img": "img/uzay-ayap1.jpg",
+        "images": ["img/uzay-ayap1.jpg", "img/uzay-firlatma.jpg"],
+        "credit": "Görsel: Delta V",
         "desc": (
             "Millî Uzay Programı'nın Ay'a erişme hedefi kapsamındaki ilk araç; tasarım ve "
             "hazırlık aşamasında."
