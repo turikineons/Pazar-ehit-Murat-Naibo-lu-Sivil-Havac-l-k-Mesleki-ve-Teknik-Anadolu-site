@@ -212,15 +212,18 @@ def head(title, desc, active):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/pages.css?v=3">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="Ana sayfa">
-      <img class="brand__logo" src="assets/logo.jpg" alt="Pazar Şehit Murat Naiboğlu Sivil Havacılık MTAL logosu">
+      <span class="brand__logos">
+        <img class="brand__logo" src="assets/logo-okul.jpg" alt="Pazar Şehit Murat Naiboğlu Sivil Havacılık MTAL logosu">
+        <img class="brand__logo brand__logo--hk" src="assets/logo.jpg" alt="HK logosu">
+      </span>
       <span class="brand__text">
         <strong>Pazar Şehit Murat Naiboğlu</strong>
         <span>Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</span>
@@ -269,7 +272,8 @@ def foot():
 <footer class="site-footer">
   <div class="wrap footer">
     <div class="footer__brand">
-      <img src="assets/logo.jpg" alt="Okul logosu" width="56" height="56">
+      <img src="assets/logo-okul.jpg" alt="Okul logosu" width="56" height="56">
+      <img src="assets/logo.jpg" alt="HK logosu" width="56" height="56">
       <div>
         <strong>Pazar Şehit Murat Naiboğlu</strong>
         <span>Sivil Havacılık Mesleki ve Teknik Anadolu Lisesi</span>
@@ -522,7 +526,8 @@ def okul_page():
 <section class="section section--tight">
   <div class="wrap about">
     <div class="about__media">
-      <img src="assets/logo.jpg" alt="Okul logosu" class="about__logo">
+      <img src="assets/logo-okul.jpg" alt="Okul logosu" class="about__logo">
+      <img src="assets/logo.jpg" alt="HK logosu" class="about__logo">
     </div>
     <div class="about__text">
       <h2 class="section__title">Okulumuzu tanıyın</h2>
