@@ -102,7 +102,7 @@ P = [
     },
     {
         "slug": "bayraktar-kalkan",
-        "name": "Bayraktar Kalkan",
+        "name": "Baykar Kalkan",
         "maker": "baykar",
         "type": "Dikey İniş-Kalkışlı İHA (DİHA)",
         "desc": "Piste ihtiyaç duymadan dikey iniş-kalkış yapabilen, hızlı konuşlandırılabilen DİHA.",
@@ -118,8 +118,8 @@ P = [
             ("Görev", "Gözetleme, keşif"),
             ("Üretici", "Baykar"),
         ],
-        "images": ["img/kalkan-gen.jpg"],
-        "credit": "Foto: TUSAŞ",
+        "images": ["img/kalkan.jpg"],
+        "credit": "Foto: Baykar",
     },
     {
         "slug": "anka",
@@ -182,8 +182,7 @@ P = [
             ("Üretici", "TUSAŞ"),
         ],
         "images": ["img/anka3.jpg"],
-        "credit": "Görsel: temsilî çizim (tanıtım amaçlı)",
-        "note": "Temsili görsel",
+        "credit": "Foto: TUSAŞ",
     },
 ]
 
@@ -288,9 +287,9 @@ def foot():
       <summary>Görsel kaynakları ve lisanslar</summary>
       <p>
         Fotoğraf ve görseller TÜBİTAK UZAY, TUSAŞ, TÜRKSAT A.Ş., ASELSAN, Delta V, AMSAT-UK,
-        NanoSats.eu, BELSPO ve Wikimedia Commons arşivlerinden alınmıştır; eğitim amacıyla,
-        kaynağı belirtilerek kullanılmaktadır. TÜRKSAT 1A, 1B, 1C ve 2A ile Bayraktar Kalkan
-        (GEN) için doğrulanabilir gerçek fotoğraf bulunamadığından temsilî görsel kullanılmıştır.
+        NanoSats.eu, BELSPO, Baykar ve Wikimedia Commons arşivlerinden alınmıştır; eğitim
+        amacıyla, kaynağı belirtilerek kullanılmaktadır. TÜRKSAT 1A, 1B, 1C ve 2A için
+        doğrulanabilir gerçek fotoğraf bulunamadığından temsilî görsel kullanılmıştır.
       </p>
     </details>
 
@@ -764,7 +763,7 @@ def home_page():
       <a class="maker" href="baykar.html">
         <span class="maker__badge">B</span>
         <h3>Baykar</h3>
-        <p>Bayraktar TB2, TB3, Akıncı, Kızılelma ve Kalkan gibi platformları geliştiren Türk savunma firması.</p>
+        <p>Baykar TB2, TB3, Akıncı, Kızılelma ve Kalkan gibi platformları geliştiren Türk savunma firması.</p>
         <span class="maker__link">Platformları gör →</span>
       </a>
       <a class="maker" href="tusas.html">
